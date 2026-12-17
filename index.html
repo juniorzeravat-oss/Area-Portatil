@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -6,110 +6,220 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TopoCAD">
-<meta name="theme-color" content="#1b2028">
+<meta name="apple-mobile-web-app-title" content="Area Portatil">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<title>TopoCAD Pro - UTM 19N</title>
+<title>Area Portatil - WGS84</title>
 <style>
-:root{--bg:#12151a;--panel:#1b2028;--hover:#262d38;--bd:#2e3744;--tx:#e2e8f0;--mut:#94a3b8;--ac:#38bdf8;--ac2:#0284c7;--red:#ef4444;--ok:#10b981;--warn:#f59e0b}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-body{background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
-header{background:var(--panel);border-bottom:1px solid var(--bd);padding:6px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:15px;color:var(--ac)}
-.badge{background:rgba(56,189,248,.15);border:1px solid var(--ac);color:var(--ac);font-size:11px;padding:2px 6px;border-radius:4px;margin-left:6px}
-.grp{display:flex;align-items:center;gap:4px;background:var(--bg);padding:3px;border-radius:6px;border:1px solid var(--bd)}
-button,select{background:transparent;color:var(--tx);border:1px solid transparent;padding:6px 9px;border-radius:4px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px}
+:root{
+  --bg:#000000;--panel:rgba(28,28,30,0.84);--panel-solid:#1c1c1e;--hover:rgba(255,255,255,0.09);
+  --bd:rgba(255,255,255,0.12);--tx:#f5f5f7;--mut:#98989d;
+  --ac:#0a84ff;--ac2:#0066cc;--red:#ff453a;--ok:#30d158;--warn:#ffd60a;--pur:#bf5af2;
+  --card:rgba(44,44,46,0.58);
+  --blur:blur(22px) saturate(180%);
+  --shadow:0 12px 36px rgba(0,0,0,0.48);
+  --r-lg:16px;--r-md:12px;--r-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif}
+html,body{height:100%;overscroll-behavior:none;background:var(--bg);color:var(--tx)}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+
+/* Header estilo Apple Glass */
+header{
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-bottom:1px solid var(--bd);
+  padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:20;
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+}
+.brand-wrap{display:flex;flex-direction:column;line-height:1.15;margin-right:4px}
+.brand{font-weight:700;font-size:15.5px;color:#fff;display:flex;align-items:center;letter-spacing:-.3px}
+.brand-sub{font-size:9.5px;color:var(--mut);font-weight:400;letter-spacing:.1px;margin-top:1px}
+.badge{background:rgba(10,132,255,.16);border:1px solid rgba(10,132,255,.45);color:#64d2ff;font-size:10px;padding:2px 7px;border-radius:999px;margin-left:8px;font-weight:600;letter-spacing:.2px}
+
+.grp{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.05);padding:3px;border-radius:11px;border:1px solid var(--bd)}
+button,select{
+  background:transparent;color:var(--tx);border:1px solid transparent;
+  padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;gap:5px;transition:all .16s ease;
+}
 button:hover,select:hover{background:var(--hover)}
+button:active{transform:scale(0.97)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-button.active,.btn-p{background:var(--ac);color:#090d16;font-weight:600}
-.btn-p:hover{background:var(--ac2);color:#fff}
-.btn-d:hover{background:rgba(239,68,68,.2);color:var(--red);border-color:var(--red)}
-select{background:var(--panel);border-color:var(--bd)}
+button.active,.btn-p{background:var(--ac);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(10,132,255,.35)}
+.btn-p:hover{background:var(--ac2)}
+.btn-ok{background:rgba(48,209,88,.16);color:#30d158;border-color:rgba(48,209,88,.38);font-weight:600}
+.btn-ok:hover{background:var(--ok);color:#041a0a}
+.btn-d:hover{background:rgba(255,69,58,.18);color:var(--red);border-color:rgba(255,69,58,.45)}
+.btn-warn{background:rgba(255,214,10,.14);color:#ffd60a;border-color:rgba(255,214,10,.38);font-weight:600}
+.btn-warn:hover{background:var(--warn);color:#1a1500}
+select{background:rgba(44,44,46,.75);border-color:var(--bd)}
+select option{background:#1c1c1e;color:#f5f5f7}
+
 .ws{display:flex;flex:1;overflow:hidden;position:relative}
-#cc{flex:1;position:relative;background:#0d1015;overflow:hidden;cursor:crosshair}
-canvas{display:block;width:100%;height:100%}
-.mc{position:absolute;top:10px;left:10px;background:rgba(27,32,40,.95);border:1px solid var(--bd);border-radius:6px;padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:12px;z-index:12;max-width:260px}
-.mc label{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
-input[type=range]{accent-color:var(--ac);width:90px}
-#fr{position:absolute;bottom:12px;left:12px;background:rgba(27,32,40,.97);border:1px solid var(--ac);border-radius:6px;padding:10px 14px;font-size:12px;display:none;max-width:min(420px,calc(100% - 24px));max-height:45vh;overflow-y:auto;z-index:15}
-#fr h4{color:var(--ac);margin-bottom:6px;font-size:13px;display:flex;justify-content:space-between;gap:20px}
-.rg{display:grid;grid-template-columns:auto 1fr;gap:3px 14px}.rg span{color:var(--mut)}
-aside{width:320px;background:var(--panel);border-left:1px solid var(--bd);display:flex;flex-direction:column}
-.tabs{display:flex;border-bottom:1px solid var(--bd)}
-.tab{flex:1;padding:10px 2px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
-.tab.active{color:var(--ac);border-bottom-color:var(--ac);background:rgba(56,189,248,.05)}
+#cc{flex:1;position:relative;background:#090b0f;overflow:hidden;cursor:crosshair}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+
+/* Tarjetas flotantes Apple Glass */
+.mc{
+  position:absolute;top:12px;left:12px;
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--bd);border-radius:var(--r-lg);padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px;font-size:12px;z-index:12;max-width:285px;
+  box-shadow:var(--shadow);
+}
+.mc label{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;color:#e5e5ea}
+input[type=range]{accent-color:var(--ac);width:94px}
+input[type=checkbox]{accent-color:var(--ac);width:15px;height:15px;cursor:pointer}
+
+#fr{
+  position:absolute;bottom:14px;left:14px;
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(10,132,255,.45);border-radius:var(--r-lg);padding:12px 16px;
+  font-size:12px;display:none;max-width:min(460px,calc(100% - 28px));max-height:50vh;overflow-y:auto;
+  z-index:15;box-shadow:var(--shadow);
+}
+#fr h4{color:#64d2ff;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:600}
+.rg{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;align-items:center}.rg span{color:var(--mut)}
+
+/* Panel lateral Apple Glass */
+aside{
+  width:380px;background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-left:1px solid var(--bd);display:flex;flex-direction:column;z-index:18;
+}
+.tabs{display:flex;border-bottom:1px solid var(--bd);background:rgba(0,0,0,.22);padding:4px;gap:2px;overflow-x:auto}
+.tab{
+  flex:1;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:600;cursor:pointer;
+  color:var(--mut);border-radius:8px;white-space:nowrap;transition:all .15s;
+}
+.tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tab.active{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .tc{flex:1;overflow-y:auto;padding:12px;display:none;flex-direction:column;gap:10px}.tc.active{display:flex}
-.st{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:700}
-.card{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.pr{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}.pr label{font-size:11px;color:var(--mut)}
-.pr input,.pr textarea{background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:7px 8px;border-radius:4px;font-size:12px;user-select:text}
-.li{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer}
-.li.on{border-color:var(--ac)}.li .n{font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+.st{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:700;margin-top:2px;padding-left:2px}
+.card{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);
+  padding:11px;display:flex;flex-direction:column;gap:8px;
+}
+.pr{display:flex;flex-direction:column;gap:4px;margin-bottom:2px}.pr label{font-size:11px;color:var(--mut);font-weight:500}
+.pr input,.pr textarea,.pr select{
+  background:rgba(0,0,0,.35);border:1px solid var(--bd);color:var(--tx);
+  padding:8px 10px;border-radius:var(--r-sm);font-size:12px;user-select:text;-webkit-user-select:text;
+}
+.li{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r-sm);
+  padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  cursor:pointer;transition:all .15s;
+}
+.li:hover{border-color:rgba(255,255,255,.25);background:rgba(58,58,60,.6)}
+.li.on{border-color:var(--ac);background:rgba(10,132,255,.14)}
+.li .n{font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.pill{background:rgba(10,132,255,.16);color:#64d2ff;border:1px solid rgba(10,132,255,.35);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600}
+.pill-ok{background:rgba(48,209,88,.16);color:#30d158;border-color:rgba(48,209,88,.35)}
+.pill-warn{background:rgba(255,214,10,.16);color:#ffd60a;border-color:rgba(255,214,10,.35)}
+.msg-box{font-size:11.5px;padding:9px 11px;border-radius:var(--r-sm);background:rgba(10,132,255,.1);border:1px solid rgba(10,132,255,.28);color:#e5e5ea;line-height:1.45}
+.msg-warn{background:rgba(255,214,10,.12);border-color:rgba(255,214,10,.38);color:#ffe57f}
+
 table{width:100%;border-collapse:collapse;font-size:11px}
-th,td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--bd)}
-th{color:var(--mut);position:sticky;top:0;background:var(--panel)}
-tr.r:hover{background:var(--hover);cursor:pointer}
-footer{background:var(--panel);border-top:1px solid var(--bd);padding:5px 14px;font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px}
-.chip{background:var(--bg);border:1px solid var(--bd);padding:4px 8px;font-size:11px}
-.tabs .tab{padding:10px 1px;font-size:10.5px}
-html,body{height:100%;overscroll-behavior:none}
-body{height:100dvh;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
-canvas{touch-action:none}
-header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left))}
-footer{padding-bottom:max(5px,env(safe-area-inset-bottom))}
-#tg,#tm{display:none;position:absolute;top:10px;z-index:30;background:var(--panel);border:1px solid var(--bd);font-size:16px;padding:8px 12px}
-#tg{right:10px}#tm{right:58px}
-#tb{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:none;gap:8px;z-index:14;flex-wrap:wrap;justify-content:center;max-width:95vw}
-#tb button{background:var(--panel);border:1px solid var(--ac);padding:11px 14px;font-size:13px}
-@media(pointer:coarse){input,select,textarea{font-size:16px!important}button,select{padding:10px 12px;min-height:40px}.pr input{padding:10px}}
-@media(max-width:800px){
- header{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grp,.brand{flex-shrink:0}
- aside{position:absolute;right:0;top:0;bottom:0;width:min(90vw,330px);transform:translateX(100%);transition:transform .2s;z-index:25}
+th,td{padding:6px 5px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--mut);position:sticky;top:0;background:rgba(28,28,30,.95);font-weight:600;z-index:2}
+tr.r:hover{background:rgba(255,255,255,.06);cursor:pointer}
+
+/* Editor de CSV dentro de la pestaña CSV */
+.csv-tbl-wrap{max-height:260px;overflow:auto;border:1px solid var(--bd);border-radius:var(--r-sm);background:rgba(0,0,0,.28)}
+.csv-tbl-wrap input{
+  width:100%;min-width:44px;background:transparent;border:1px solid transparent;color:var(--tx);
+  padding:4px;border-radius:4px;font-size:11px;user-select:text;-webkit-user-select:text;
+}
+.csv-tbl-wrap input:focus{background:rgba(255,255,255,.08);border-color:var(--ac);outline:none}
+.csv-tbl-wrap td.num input{font-variant-numeric:tabular-nums;min-width:72px}
+.csv-act-btn{padding:2px 5px;font-size:11px;border-radius:5px;min-height:auto}
+
+footer{
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-top:1px solid var(--bd);padding:6px 14px;padding-bottom:max(6px,env(safe-area-inset-bottom));
+  font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+#nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--bd);padding:4px 9px;font-size:11px;border-radius:999px}
+
+#tg,#tm{
+  display:none;position:absolute;top:12px;z-index:30;
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--bd);border-radius:11px;font-size:16px;padding:8px 12px;box-shadow:var(--shadow);
+}
+#tg{right:12px}#tm{right:60px}
+#tb{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:none;gap:7px;z-index:14;flex-wrap:wrap;justify-content:center;max-width:96vw}
+#tb button{
+  background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(10,132,255,.55);padding:9px 14px;font-size:12.5px;border-radius:11px;box-shadow:var(--shadow);
+}
+
+@media(pointer:coarse){input,select,textarea{font-size:15px!important}button,select{padding:9px 11px;min-height:38px}.csv-tbl-wrap input{font-size:12px!important}.pr input{padding:10px}}
+@media(max-width:860px){
+ header{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grp,.brand-wrap{flex-shrink:0}
+ aside{position:absolute;right:0;top:0;bottom:0;width:min(94vw,380px);transform:translateX(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);z-index:25}
  aside.open{transform:none}
  #tg,#tm{display:flex}
- .mc{display:none;top:58px;right:10px;left:auto}.mc.show{display:flex}
+ .mc{display:none;top:60px;right:12px;left:auto}.mc.show{display:flex}
  #hint{display:none}
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">📐 TopoCAD Pro<span class="badge">WGS84 / UTM 19N</span></div>
+  <div class="brand-wrap">
+    <div class="brand">📐 Area Portatil<span class="badge" id="crs-badge">WGS84 · UTM 19N</span></div>
+    <div class="brand-sub">creado por Agrim. Junior José Tavárez Tavárez</div>
+  </div>
+
+  <div class="grp">
+    <select id="crs-sel" title="Sistema de coordenadas WGS84" onchange="onCrsChange()"></select>
+  </div>
+
   <div class="grp">
     <select id="fmt" title="Orden de columnas del CSV">
+      <option value="AUTO">CSV: Auto-detectar</option>
       <option value="PENZD">CSV: P, Este, Norte, Z, Cód</option>
       <option value="PNEZD">CSV: P, Norte, Este, Z, Cód</option>
+      <option value="PENZ">CSV: P, Este, Norte, Z</option>
+      <option value="PNEZ">CSV: P, Norte, Este, Z</option>
+      <option value="ENZ">CSV: Este, Norte, Z</option>
+      <option value="NEZ">CSV: Norte, Este, Z</option>
       <option value="XYZ">CSV: X, Y, Z</option>
+      <option value="LL">CSV: Lat, Lon, Z (WGS84)</option>
+      <option value="PLLD">CSV: P, Lat, Lon, Z, Cód</option>
     </select>
     <button class="btn-p" onclick="$('csv').click()">📂 Añadir CSV</button>
-    <input type="file" id="csv" accept=".csv,.txt" multiple hidden>
-    <label style="font-size:12px;display:flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap" title="Une los puntos y calcula el área al importar"><input type="checkbox" id="autop" checked> Área auto</label>
+    <input type="file" id="csv" accept=".csv,.txt,.tsv" multiple hidden>
+    <label style="font-size:11.5px;display:flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap" title="Une los puntos y calcula el área al importar"><input type="checkbox" id="autop" checked> Área auto</label>
     <select id="aord" title="Orden en que se unen los puntos para formar el polígono">
       <option value="num">Orden: por número (1,2,3…)</option>
       <option value="file">Orden: del archivo</option>
       <option value="fix">Orden: desenredar sin cortar</option>
     </select>
-    <button onclick="loadDemo()">📍 Demo RD</button>
+    <button class="btn-warn" onclick="loadTestMenu()" title="Cargar datos de prueba en El Cupey, Puerto Plata">🧪 Prueba</button>
   </div>
+
   <div class="grp" id="tools">
     <button class="active" data-t="select" onclick="setTool('select')">🖱️ Seleccionar</button>
     <button data-t="point" onclick="setTool('point')">➕ Punto</button>
-    <button data-t="line" onclick="setTool('line')">📏 Polilínea</button>
+    <button data-t="line" onclick="startPolylineTool()">📏 Polilínea</button>
     <button data-t="polygon" onclick="setTool('polygon')">⬡ Polígono</button>
     <button data-t="measure" onclick="setTool('measure')">📐 Medir</button>
     <button class="btn-d" data-t="erase" onclick="setTool('erase')">🗑️ Borrar</button>
   </div>
+
   <div class="grp">
     <button class="btn-p" onclick="openStation()">📡 Radiación</button>
     <button onclick="undo()" title="Ctrl+Z">↩ Deshacer</button>
     <button onclick="zoomExt()">🔍 Encuadrar</button>
     <button onclick="exportDXF()">💾 DXF</button>
     <button onclick="exportCSV()">📄 CSV</button>
-    <button onclick="saveProject()">📦 Guardar proyecto</button>
-    <button onclick="$('prj').click()">📂 Abrir proyecto</button>
+    <button onclick="saveProject()">📦 Guardar</button>
+    <button onclick="$('prj').click()">📂 Abrir</button>
     <input type="file" id="prj" accept=".json" hidden>
   </div>
 </header>
@@ -121,66 +231,160 @@ footer{padding-bottom:max(5px,env(safe-area-inset-bottom))}
     <button id="tg" onclick="document.querySelector('aside').classList.toggle('open')" aria-label="Panel">☰</button>
     <div id="tb">
       <button id="tb-undo-pt" onclick="undoDrawPt()">↩ Último vértice</button>
-      <button id="tbf" onclick="finishLine()">✓ Terminar polilínea</button>
-      <button id="tbc" onclick="closePoly()">✓ Cerrar polígono</button>
-      <button onclick="S.draw=[];render()">✕ Cancelar</button>
+      <button id="tbf" class="btn-p" onclick="finishLine()">✓ Terminar abierta</button>
+      <button id="tb-pline-cent" class="btn-ok" onclick="createCentroidFromDraft()">📍 Centroide</button>
+      <button id="tb-pline-close" class="btn-ok" onclick="closePolylineDraftToPoly(false)">⬡ Cerrar exacta + Nombre</button>
+      <button id="tbc" class="btn-ok" onclick="closePoly()">✓ Cerrar polígono</button>
+      <button onclick="cancelDraw()">✕ Cancelar</button>
     </div>
     <div class="mc">
       <label><span>🗺️ Mapa interno offline</span><input type="checkbox" id="intmap" checked onchange="render()"></label>
+      <label><span>⛰️ Mapa de relieve (todo zoom)</span><input type="checkbox" id="relief" checked onchange="render()"></label>
+      <label><span>Intensidad relieve</span><input type="range" id="rop" min="0.05" max="1" step=".05" value=".55" oninput="render()"></label>
       <label><span>🛰️ Mapa satelital</span><input type="checkbox" id="sat" checked onchange="render()"></label>
       <label><span>Opacidad satélite</span><input type="range" id="sop" min="0" max="1" step=".05" value=".75" oninput="render()"></label>
       <label><span>🧲 Imán (OSNAP)</span><input type="checkbox" id="snap" checked></label>
       <label><span>🏷️ Etiquetas</span><input type="checkbox" id="lbl" checked onchange="render()"></label>
       <label><span>✚ Cruz completa</span><input type="checkbox" id="xh" checked onchange="render()"></label>
       <label title="Radio de captura para puntos, líneas y polígonos"><span>🎯 Sensibilidad</span><input type="range" id="sens" min="8" max="36" step="1" value="14" oninput="setSens(this.value)"></label>
-      <button onclick="dlZone()" title="Guarda el satélite de la zona visible para usarlo sin internet">📥 Guardar zona offline</button>
+      <button class="btn-p" style="justify-content:center" onclick="dlZone()">📥 Guardar zona offline</button>
+      <button style="justify-content:center;border-color:var(--bd)" onclick="dlWideZone()">🌐 Cobertura amplia</button>
+      <div id="cache-info" style="font-size:11px;color:var(--mut);text-align:center">Caché offline: verificando…</div>
     </div>
     <div id="fr"><h4><span id="rt">Resultado</span><span style="cursor:pointer;padding:0 4px" onclick="$('fr').style.display='none'">✕</span></h4><div id="rb" class="rg"></div></div>
   </div>
 
   <aside>
     <div class="tabs">
-      <div class="tab active" data-tab="xyz" onclick="switchTab('xyz')">➕ XYZ</div>
+      <div class="tab active" data-tab="csv" onclick="switchTab('csv')">📊 CSV</div>
+      <div class="tab" data-tab="xyz" onclick="switchTab('xyz')">➕ Punto</div>
+      <div class="tab" data-tab="pline" onclick="switchTab('pline')">📏 Polilínea</div>
       <div class="tab" data-tab="est" onclick="switchTab('est')">📡 Radiar</div>
       <div class="tab" data-tab="layers" onclick="switchTab('layers')">Capas (<span id="cl">0</span>)</div>
       <div class="tab" data-tab="insp" onclick="switchTab('insp')">Editar</div>
-      <div class="tab" data-tab="pts" onclick="switchTab('pts')">Puntos (<span id="cp">0</span>)</div>
+      <div class="tab" data-tab="pts" onclick="switchTab('pts')">Pts (<span id="cp">0</span>)</div>
     </div>
 
-    <div id="tab-xyz" class="tc active">
-      <div class="st">Ingreso directo</div>
+    <!-- APARTADO CSV: MODIFICAR, ORDENAR, DIAGNOSTICAR -->
+    <div id="tab-csv" class="tc active">
+      <div class="st">Editor y Ordenador de CSV</div>
+      <div class="card">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="$('csv').click()">📂 Cargar CSV</button>
+          <button class="btn-ok" style="flex:1;justify-content:center" onclick="csvExportModified()">⬇️ Exportar CSV</button>
+        </div>
+        <div id="csv-diag" class="msg-box">Carga un archivo CSV o usa los puntos de la capa activa para <b>ordenarlos, editar coordenadas, eliminar duplicados</b> y recalcular el área exacta sin cruces.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button onclick="csvSortByNum()" style="justify-content:center;border-color:var(--bd)" title="Ordena 1, 2, 3…">🔢 Ordenar por P</button>
+          <button onclick="csvUntangle()" style="justify-content:center;border-color:var(--bd)" title="Desenreda cruces automáticamente">↻ Desenredar</button>
+          <button onclick="csvReverse()" style="justify-content:center;border-color:var(--bd)">↕️ Invertir orden</button>
+          <button onclick="csvSwapEN()" style="justify-content:center;border-color:var(--bd)" title="Si cargaste PNEZD en vez de PENZD">⇄ Intercambiar E/N</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-warn" style="flex:1;justify-content:center" onclick="csvRemoveClose()" title="Elimina puntos a menos de 0.15 m entre sí">🧹 Quitar casi duplicados</button>
+          <button style="justify-content:center;border-color:var(--bd)" onclick="csvAddRow()">➕ Fila</button>
+        </div>
+        <button class="btn-ok" style="justify-content:center" onclick="csvRebuildPoly()">⬡ Recalcular polígono con este orden</button>
+      </div>
+
+      <div class="st">Tabla editable · Capa activa (<span id="csv-count">0</span> pts)</div>
+      <div class="csv-tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Pt</th><th>Este (X)</th><th>Norte (Y)</th><th>Z</th><th>Cód</th><th>Acción</th></tr></thead>
+          <tbody id="csv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- APARTADO PUNTO / PRUEBA EN EL CUPEY / INGRESO -->
+    <div id="tab-xyz" class="tc">
+      <div class="st">Prueba de Programa · Terreno en El Cupey</div>
+      <div class="card">
+        <div style="font-size:11.5px;color:var(--mut);line-height:1.35">Carga escenarios listos en <b>El Cupey, Puerto Plata (UTM 19N)</b>:</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <button class="btn-warn" style="justify-content:flex-start" onclick="loadCupeyParcela()">📍 1. Solar en El Cupey (Llanura + Estación)</button>
+          <button class="btn-ok" style="justify-content:flex-start" onclick="loadCupeySubdivision()">⬡ 2. Subdivisión El Cupey (Lote A y B)</button>
+          <button style="justify-content:flex-start;border-color:var(--bd)" onclick="loadCupeyRelieve()">⛰️ 3. Finca El Cupey (Topografía Z)</button>
+          <button style="justify-content:center;border-color:var(--bd);font-size:11px" onclick="centerOnCupey()">🎯 Centrar mapa en El Cupey</button>
+        </div>
+      </div>
+
+      <div class="st">Ingreso directo (<span id="crs-lbl-in">UTM 19N</span>)</div>
       <div class="card">
         <div class="pr"><label>Orden de entrada</label>
           <select id="ord" style="width:100%" onchange="manualLabels()">
             <option value="XYZ">Este (X), Norte (Y), Cota (Z)</option>
             <option value="YXZ">Norte (Y), Este (X), Cota (Z)</option>
           </select></div>
-        <div class="pr"><label id="l1">Este (X) m</label><input type="number" id="ix" step="0.001" placeholder="324510.250" onkeydown="if(event.key==='Enter')addManual()"></div>
-        <div class="pr"><label id="l2">Norte (Y) m</label><input type="number" id="iy" step="0.001" placeholder="2189505.800" onkeydown="if(event.key==='Enter')addManual()"></div>
-        <div class="pr"><label>Cota (Z) m (opcional)</label><input type="number" id="iz" step="0.001" placeholder="14.50" onkeydown="if(event.key==='Enter')addManual()"></div>
+        <div class="pr"><label id="l1">Este (X) m</label><input type="number" id="ix" step="0.001" placeholder="322450.250" onkeydown="if(event.key==='Enter')addManual()"></div>
+        <div class="pr"><label id="l2">Norte (Y) m</label><input type="number" id="iy" step="0.001" placeholder="2186320.800" onkeydown="if(event.key==='Enter')addManual()"></div>
+        <div class="pr"><label>Cota (Z) m (opcional)</label><input type="number" id="iz" step="0.001" placeholder="45.50" onkeydown="if(event.key==='Enter')addManual()"></div>
         <button class="btn-p" style="justify-content:center" onclick="addManual()">➕ Insertar punto</button>
       </div>
+
       <div class="st">Pegar lista (X, Y, Z)</div>
       <div class="card">
-        <textarea id="bulk" rows="4" style="background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:7px;border-radius:4px;font-size:12px;user-select:text" placeholder="324490.10, 2189510.20, 12.5&#10;324520.40, 2189530.80, 13.1"></textarea>
+        <textarea id="bulk" rows="3" style="background:rgba(0,0,0,.35);border:1px solid var(--bd);color:var(--tx);padding:8px;border-radius:var(--r-sm);font-size:12px;user-select:text" placeholder="322410.10, 2186310.20, 42.5&#10;322460.40, 2186340.80, 44.1"></textarea>
         <button class="btn-p" style="justify-content:center" onclick="addBulk()">📥 Cargar lista</button>
       </div>
+
       <div class="st">Geoide EGM2008 (h → H)</div>
       <div class="card">
-        <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="gon"> La Z que ingreso es altura elipsoidal (h)</label>
-        <div class="pr"><label>Ondulación N fija (m), p. ej. del calculador de la NGA</label><input type="number" id="gn" step="0.001" placeholder="N del sitio"></div>
+        <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="gon"> La Z ingresada es altura elipsoidal (h)</label>
+        <div class="pr"><label>Ondulación N fija (m)</label><input type="number" id="gn" step="0.001" placeholder="N del sitio"></div>
         <div class="pr"><label>o grilla propia (CSV: lat, lon, N)</label><input type="file" id="gf" accept=".csv,.txt"></div>
         <div id="gs" style="font-size:11px;color:var(--mut)">Sin grilla: se usa la N fija.</div>
         <button onclick="convertLayer()" style="justify-content:center;border-color:var(--bd)">Convertir h → H en la capa activa</button>
       </div>
     </div>
 
+    <!-- APARTADO POLILÍNEA -->
+    <div id="tab-pline" class="tc">
+      <div class="st">Polilíneas independientes · Cierre exacto</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;font-weight:600">Trazo actual (aislado)</span>
+          <span class="pill" id="pl-draft-count">0 puntos</span>
+        </div>
+        <div id="pl-seq-box" class="msg-box">Toca <b>Nueva polilínea</b> y haz clic en los puntos en orden. Al cerrarla se une <b>exactamente</b> al primer vértice y te pide un nombre propio.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="startPolylineTool()">📏 Nueva polilínea</button>
+          <button style="flex:1;justify-content:center;border-color:var(--bd)" onclick="startPolylineConsecutive()">🔗 Consecutivos capa</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button style="flex:1;justify-content:center;border-color:var(--bd)" onclick="undoDrawPt()">↩ Quitar último</button>
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="finishLine()">✓ Terminar abierta</button>
+        </div>
+        <button class="btn-ok" style="justify-content:center" onclick="closePolylineDraftToPoly(false)">⬡ Cerrar exacta + Nombre</button>
+      </div>
+
+      <div class="st">Acciones sobre la polilínea seleccionada</div>
+      <div class="card">
+        <div id="pl-active-info" style="font-size:12px;color:var(--mut)">Selecciona una polilínea en el mapa o de la lista inferior.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="measureActivePolyline()">📐 Medir sola</button>
+          <button class="btn-ok" style="flex:1;justify-content:center" onclick="createCentroidFromPolyline()">📍 Centroide</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="closePolylineToPolygon(false)">⬡ Cerrar polígono</button>
+          <button class="btn-ok" style="flex:1;justify-content:center" onclick="closePolylineToPolygon(true)">⬡ Cerrar + Centroide</button>
+        </div>
+      </div>
+
+      <div class="st">Polilíneas creadas (<span id="cpl">0</span>)</div>
+      <div id="pll" style="display:flex;flex-direction:column;gap:6px"></div>
+
+      <div class="st">Polígonos cerrados (<span id="cpg">0</span>)</div>
+      <div id="pgl" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+
+    <!-- APARTADO ESTACIÓN TOTAL -->
     <div id="tab-est" class="tc">
-      <div class="st">1 · Estación total (punto UTM)</div>
+      <div class="st">1 · Estación total</div>
       <div class="card">
         <div class="pr"><label>Nombre de la estación</label><input id="sn" value="E1"></div>
-        <div class="pr"><label>Este (X) m</label><input type="number" id="se" step="0.001" placeholder="324510.250"></div>
-        <div class="pr"><label>Norte (Y) m</label><input type="number" id="sno" step="0.001" placeholder="2189505.800"></div>
+        <div class="pr"><label>Este (X) m</label><input type="number" id="se" step="0.001" placeholder="322450.250"></div>
+        <div class="pr"><label>Norte (Y) m</label><input type="number" id="sno" step="0.001" placeholder="2186320.800"></div>
         <div class="pr"><label>Cota de la estación (Z) m</label><input type="number" id="sz" step="0.001" placeholder="0"></div>
         <div class="pr"><label>Altura del instrumento (m)</label><input type="number" id="shi" step="0.001" value="0"></div>
         <button class="btn-p" style="justify-content:center" onclick="fixStation()">📍 Fijar estación</button>
@@ -190,48 +394,59 @@ footer{padding-bottom:max(5px,env(safe-area-inset-bottom))}
       <div class="st">2 · Radiar punto (azimut y distancia)</div>
       <div class="card">
         <div class="pr"><label>Azimut (decimal, o 45 30 12)</label><input id="ra" inputmode="decimal" placeholder="45.5033" oninput="previewShot()" onkeydown="if(event.key==='Enter')$('rd').focus()"></div>
-        <label style="font-size:11px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="gm"> Formato G.MMSS (45.3012 = 45°30'12")</label>
-        <div class="pr"><label>Distancia (m) · horizontal, o inclinada si pones cenital</label><input type="number" id="rd" step="0.001" placeholder="25.340" oninput="previewShot()" onkeydown="if(event.key==='Enter')addShot()"></div>
-        <div class="pr"><label>Ángulo cenital ° (opcional, calcula la cota)</label><input id="rz" inputmode="decimal" placeholder="90" oninput="previewShot()" onkeydown="if(event.key==='Enter')addShot()"></div>
+        <label style="font-size:11px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="gm"> Formato G.MMSS</label>
+        <div class="pr"><label>Distancia (m)</label><input type="number" id="rd" step="0.001" placeholder="25.340" oninput="previewShot()" onkeydown="if(event.key==='Enter')addShot()"></div>
+        <div class="pr"><label>Ángulo cenital ° (opcional)</label><input id="rz" inputmode="decimal" placeholder="90" oninput="previewShot()" onkeydown="if(event.key==='Enter')addShot()"></div>
         <div class="pr"><label>Altura del prisma (m)</label><input type="number" id="rhp" step="0.001" value="0" onkeydown="if(event.key==='Enter')addShot()"></div>
-        <div class="pr"><label>Nombre (vacío = automático P1, P2…)</label><input id="rn" onkeydown="if(event.key==='Enter')addShot()"></div>
+        <div class="pr"><label>Nombre (vacío = P1, P2…)</label><input id="rn" onkeydown="if(event.key==='Enter')addShot()"></div>
         <div class="pr"><label>Código</label><input id="rc" onkeydown="if(event.key==='Enter')addShot()"></div>
         <div id="chips" style="display:flex;flex-wrap:wrap;gap:4px"></div>
-        <button class="btn-p" style="justify-content:center;padding:12px" onclick="addShot()">➕ Radiar punto</button>
+        <button class="btn-p" style="justify-content:center;padding:11px" onclick="addShot()">➕ Radiar punto</button>
         <div id="rmsg" style="font-size:12px;color:var(--mut);min-height:16px"></div>
       </div>
       <div class="card">
         <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="rad" checked> Trazar el radio estación → punto</label>
         <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="joinc"> Unir cada punto con el anterior</label>
-        <div class="pr" style="margin:0"><label>Corrección de orientación (°), se suma al azimut</label><input type="number" id="ro" step="0.0001" value="0" oninput="previewShot()"></div>
+        <div class="pr" style="margin:0"><label>Corrección de orientación (°)</label><input type="number" id="ro" step="0.0001" value="0" oninput="previewShot()"></div>
       </div>
       <div class="st">Últimas lecturas</div>
       <table><thead><tr><th>Pt</th><th>Azimut</th><th>Dist H</th></tr></thead><tbody id="shots"></tbody></table>
-      <button onclick="undo()" style="justify-content:center;border-color:var(--bd)">↩ Deshacer última acción</button>
+      <button onclick="undo()" style="justify-content:center;border-color:var(--bd)">↩ Deshacer</button>
       <button class="btn-p" style="justify-content:center" onclick="closeLayerPoly()">⬡ Cerrar polígono y ver área</button>
       <button onclick="exportLibreta()" style="justify-content:center;border-color:var(--bd)">📄 Libreta de campo (CSV)</button>
     </div>
 
+    <!-- APARTADO CAPAS -->
     <div id="tab-layers" class="tc">
       <div class="st">Capas · clic para activar</div>
       <div id="ll" style="display:flex;flex-direction:column;gap:6px"></div>
       <button class="btn-d" style="margin-top:auto;justify-content:center" onclick="clearAll()">⚠️ Limpiar proyecto</button>
     </div>
 
+    <!-- APARTADO INSPECTOR -->
     <div id="tab-insp" class="tc">
       <div class="st">Elemento seleccionado</div>
       <div id="ie" style="font-size:12px;color:var(--mut)">Toca un punto, polilínea o polígono con Seleccionar. Arrastra un punto para moverlo.</div>
       <div id="if" style="display:none">
         <div id="ifs"></div>
+        <div id="poly-extra-actions" style="display:none;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+          <button class="btn-ok" style="flex:1;justify-content:center" onclick="addInteriorCentroidToPolygon()">🎯 Centroide dentro</button>
+          <button style="flex:1;justify-content:center;border-color:var(--bd)" onclick="createCentroidFromPolygon(false)">📍 Centroide geom.</button>
+        </div>
+        <div id="pline-extra-actions" style="display:none;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+          <button class="btn-ok" style="flex:1;justify-content:center" onclick="createCentroidFromPolyline()">📍 Crear centroide</button>
+          <button class="btn-p" style="flex:1;justify-content:center" onclick="closePolylineToPolygon(false)">⬡ Cerrar exacta</button>
+        </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button id="btn-meas-sel" class="btn-p" style="flex:1;justify-content:center" onclick="measureSelected()">📐 Medir elemento</button>
+          <button id="btn-meas-sel" class="btn-p" style="flex:1;justify-content:center" onclick="measureSelected()">📐 Medir</button>
           <button class="btn-d" style="flex:1;justify-content:center" onclick="delSel()">🗑️ Eliminar</button>
         </div>
       </div>
     </div>
 
+    <!-- APARTADO PUNTOS -->
     <div id="tab-pts" class="tc">
-      <div class="st">Coordenadas UTM 19N</div>
+      <div class="st">Tabla de Coordenadas (<span id="crs-lbl-pts">UTM 19N</span>)</div>
       <div style="overflow-x:auto;flex:1">
         <table><thead><tr><th>Pt</th><th>Este</th><th>Norte</th><th>Cota</th></tr></thead><tbody id="pt"></tbody></table>
       </div>
@@ -247,20 +462,76 @@ footer{padding-bottom:max(5px,env(safe-area-inset-bottom))}
 
 <script>
 const $=id=>document.getElementById(id);
-const S={layers:[],points:[],lines:[],polys:[],polylines:[],active:null,tool:'select',sel:null,draw:[],cam:{x:324500,y:2189500,z:1.5},mouse:{x:324500,y:2189500},hp:null,hl:null,hg:null,hpl:null,pan:null,drag:null,space:false};
-const COLORS=['#38bdf8','#10b981','#f59e0b','#f43f5e','#a855f7','#ec4899','#14b8a6','#eab308'];
+const S={layers:[],points:[],lines:[],polys:[],polylines:[],active:null,tool:'select',sel:null,draw:[],cam:{x:322450,y:2186320,z:1.5},mouse:{x:322450,y:2186320},hp:null,hl:null,hg:null,hpl:null,pan:null,drag:null,space:false,notice:'',crs:{zone:19,hemi:'N',mode:'UTM'}};
+const COLORS=['#0a84ff','#30d158','#ffd60a','#ff453a','#bf5af2','#ff375f','#64d2ff','#ff9f0a'];
 const cv=$('cv'),ctx=cv.getContext('2d');
 let W=1,H=1,undoStack=[];
-let SENS=14;try{SENS=Math.max(8,+localStorage.getItem('topocad_sens')||14)}catch(e){}
+let SENS=16;try{SENS=Math.max(10,+localStorage.getItem('topocad_sens')||16)}catch(e){}
 const uid=p=>p+Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const pt=id=>S.points.find(p=>p.id===id);
+
+/* ---------- Selector completo WGS84 (60 zonas Norte, 60 zonas Sur, Geográficas) ---------- */
+function initCrsSelector(){
+  const sel=$('crs-sel');
+  let html='<optgroup label="UTM WGS84 · Hemisferio Norte">';
+  for(let z=1;z<=60;z++)html+=`<option value="${z}N"${z===19?' selected':''}>WGS84 · UTM ${z}N</option>`;
+  html+='</optgroup><optgroup label="UTM WGS84 · Hemisferio Sur">';
+  for(let z=1;z<=60;z++)html+=`<option value="${z}S">WGS84 · UTM ${z}S</option>`;
+  html+='</optgroup>';
+  sel.innerHTML=html;
+  try{
+    const saved=localStorage.getItem('area_portatil_crs');
+    if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
+  }catch(e){}
+  applyCrsFromSelect(false);
+}
+function applyCrsFromSelect(redraw=true){
+  const v=$('crs-sel').value||'19N';
+  S.crs.zone=parseInt(v,10)||19;
+  S.crs.hemi=v.endsWith('S')?'S':'N';
+  const lbl=`WGS84 · UTM ${S.crs.zone}${S.crs.hemi}`;
+  $('crs-badge').textContent=lbl;
+  if($('crs-lbl-in'))$('crs-lbl-in').textContent=`UTM ${S.crs.zone}${S.crs.hemi}`;
+  if($('crs-lbl-pts'))$('crs-lbl-pts').textContent=`UTM ${S.crs.zone}${S.crs.hemi}`;
+  document.title=`Area Portatil - ${lbl}`;
+  try{localStorage.setItem('area_portatil_crs',v)}catch(e){}
+  if(redraw){tiles.clear();render()}
+}
+function onCrsChange(){applyCrsFromSelect(true)}
+
+/* ---------- Geodesia universal WGS84 <-> UTM (Zonas 1-60, N/S) ---------- */
+const A=6378137,E2=0.00669438,K0=0.9996,EP2=E2/(1-E2);
+function utmToLL(E,N,zone=S.crs.zone,hemi=S.crs.hemi){
+  const LON0=(zone-1)*6-180+3;
+  const x=E-500000;
+  const y=(hemi==='S')?(N-10000000):N;
+  const e1=(1-Math.sqrt(1-E2))/(1+Math.sqrt(1-E2)),M=y/K0;
+  const mu=M/(A*(1-E2/4-3*E2*E2/64-5*E2**3/256));
+  const f=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu);
+  const s=Math.sin(f),c=Math.cos(f),N1=A/Math.sqrt(1-E2*s*s),T=Math.tan(f)**2,C=EP2*c*c,R=A*(1-E2)/Math.pow(1-E2*s*s,1.5),D=x/(N1*K0);
+  const lat=f-(N1*Math.tan(f)/R)*(D*D/2-(5+3*T+10*C-4*C*C-9*EP2)*D**4/24+(61+90*T+298*C+45*T*T-252*EP2-3*C*C)*D**6/720);
+  const lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*EP2+24*T*T)*D**5/120)/c;
+  return{lat:lat*180/Math.PI,lon:LON0+lon*180/Math.PI}
+}
+function llToUtm(lat,lon,zone=S.crs.zone,hemi=S.crs.hemi){
+  const LON0=(zone-1)*6-180+3;
+  const la=lat*Math.PI/180,lo=lon*Math.PI/180,l0=LON0*Math.PI/180,s=Math.sin(la),c=Math.cos(la);
+  const N=A/Math.sqrt(1-E2*s*s),T=Math.tan(la)**2,C=EP2*c*c,Aa=c*(lo-l0);
+  const M=A*((1-E2/4-3*E2*E2/64-5*E2**3/256)*la-(3*E2/8+3*E2*E2/32+45*E2**3/1024)*Math.sin(2*la)+(15*E2*E2/256+45*E2**3/1024)*Math.sin(4*la)-(35*E2**3/3072)*Math.sin(6*la));
+  const e=K0*N*(Aa+(1-T+C)*Aa**3/6+(5-18*T+T*T+72*C-58*EP2)*Aa**5/120)+500000;
+  let n=K0*(M+N*Math.tan(la)*(Aa*Aa/2+(5-T+9*C+4*C*C)*Aa**4/24+(61-58*T+T*T+600*C-330*EP2)*Aa**6/720));
+  if(hemi==='S')n+=10000000;
+  return{e,n}
+}
+const lat2tile=(lat,lon,z)=>{const n=2**z,r=lat*Math.PI/180;return{x:Math.max(0,Math.min(n-1,Math.floor((lon+180)/360*n))),y:Math.max(0,Math.min(n-1,Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)))}};
+const tile2ll=(x,y,z)=>{const n=2**z;return{lat:Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,lon:x/n*360-180}};
 
 /* ---------- Persistencia y deshacer ---------- */
 const dump=()=>JSON.stringify({layers:S.layers,points:S.points,lines:S.lines,polys:S.polys,polylines:S.polylines,active:S.active,stn:S.stn});
 function loadData(d){
   S.layers=d.layers||[];S.points=d.points||[];S.lines=d.lines||[];S.polys=d.polys||[];S.polylines=d.polylines||[];
-  S.active=d.active||(S.layers.length?S.layers[S.layers.length-1].id:null);S.sel=null;S.draw=[];S.stn=d.stn||null
+  S.active=d.active||(S.layers.length?S.layers[S.layers.length-1].id:null);S.sel=null;S.draw=[];S.stn=d.stn||null;S.notice=''
 }
 function snapshot(){undoStack.push(dump());if(undoStack.length>60)undoStack.shift()}
 function undo(){if(!undoStack.length)return;loadData(JSON.parse(undoStack.pop()));commit(true)}
@@ -307,27 +578,6 @@ function addBulk(){
   if(n){$('bulk').value='';zoomExt();commit()}else{undoStack.pop();alert('No se detectaron coordenadas válidas. Formato: X, Y, Z')}
 }
 
-/* ---------- Geodesia UTM 19N <-> WGS84 ---------- */
-const A=6378137,E2=0.00669438,K0=0.9996,EP2=E2/(1-E2),LON0=-69;
-function utmToLL(E,N){
-  const e1=(1-Math.sqrt(1-E2))/(1+Math.sqrt(1-E2)),x=E-500000,M=N/K0;
-  const mu=M/(A*(1-E2/4-3*E2*E2/64-5*E2**3/256));
-  const f=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu);
-  const s=Math.sin(f),c=Math.cos(f),N1=A/Math.sqrt(1-E2*s*s),T=Math.tan(f)**2,C=EP2*c*c,R=A*(1-E2)/Math.pow(1-E2*s*s,1.5),D=x/(N1*K0);
-  const lat=f-(N1*Math.tan(f)/R)*(D*D/2-(5+3*T+10*C-4*C*C-9*EP2)*D**4/24+(61+90*T+298*C+45*T*T-252*EP2-3*C*C)*D**6/720);
-  const lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*EP2+24*T*T)*D**5/120)/c;
-  return{lat:lat*180/Math.PI,lon:LON0+lon*180/Math.PI}
-}
-function llToUtm(lat,lon){
-  const la=lat*Math.PI/180,lo=lon*Math.PI/180,l0=LON0*Math.PI/180,s=Math.sin(la),c=Math.cos(la);
-  const N=A/Math.sqrt(1-E2*s*s),T=Math.tan(la)**2,C=EP2*c*c,Aa=c*(lo-l0);
-  const M=A*((1-E2/4-3*E2*E2/64-5*E2**3/256)*la-(3*E2/8+3*E2*E2/32+45*E2**3/1024)*Math.sin(2*la)+(15*E2*E2/256+45*E2**3/1024)*Math.sin(4*la)-(35*E2**3/3072)*Math.sin(6*la));
-  return{e:K0*N*(Aa+(1-T+C)*Aa**3/6+(5-18*T+T*T+72*C-58*EP2)*Aa**5/120)+500000,
-         n:K0*(M+N*Math.tan(la)*(Aa*Aa/2+(5-T+9*C+4*C*C)*Aa**4/24+(61-58*T+T*T+600*C-330*EP2)*Aa**6/720))}
-}
-const lat2tile=(lat,lon,z)=>{const n=2**z,r=lat*Math.PI/180;return{x:Math.max(0,Math.min(n-1,Math.floor((lon+180)/360*n))),y:Math.max(0,Math.min(n-1,Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)))}};
-const tile2ll=(x,y,z)=>{const n=2**z;return{lat:Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,lon:x/n*360-180}};
-
 /* ---------- Orden de puntos y cálculo de área confiable ---------- */
 const autoRes=[];
 function segIntersect(a,b,c,d){
@@ -342,6 +592,14 @@ function crossPair(P){
     if(segIntersect(P[i],P[i+1],P[j],P[(j+1)%n]))return[i,j]
   }
   return null
+}
+function countAllCrossings(P){
+  let cnt=0,n=P.length;
+  for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){
+    if(i===0&&j===n-1)continue;
+    if(segIntersect(P[i],P[i+1],P[j],P[(j+1)%n]))cnt++
+  }
+  return cnt
 }
 function numOrder(pts){
   const key=q=>{const m=String(q.name||'').trim().match(/^(.*?)(\d+)\s*$/);return m?{pre:m[1].toUpperCase(),n:parseInt(m[2],10)}:null};
@@ -381,46 +639,251 @@ function autoPoly(id,name){
   let fixed=false;
   if(mode==='fix'){const u=untangle2Opt(P);P=u.pts;fixed=u.fixed}
   const n=P.length,c=n<=350?crossPair(P):null;
-  const msg=c?`Cruce entre ${esc(P[c[0]].name)}→${esc(P[c[0]+1].name)} y ${esc(P[c[1]].name)}→${esc(P[(c[1]+1)%n].name)}. Revisa el orden de puntos para evitar error en el área.`:'';
+  const msg=c?`Cruce entre ${esc(P[c[0]].name)}→${esc(P[c[0]+1].name)} y ${esc(P[c[1]].name)}→${esc(P[(c[1]+1)%n].name)}. Usa la pestaña CSV → Ordenar por P o Desenredar.`:'';
   const ids=P.map(q=>q.id);
-  S.polys.push({id:uid('pg_'),layerId:id,ids});
+  S.polys.push({id:uid('pg_'),layerId:id,name:name||'Polígono',ids});
   const st=polyStats(ids);
   autoRes.push({name,area:st.area,per:st.per,n,cross:!!c,fixed,msg,ord:`${esc(P[0].name)} → … → ${esc(P[n-1].name)} → ${esc(P[0].name)}`})
 }
 function showAutoRes(){
   const R=autoRes.splice(0);if(!R.length)return;
   if(R.length===1){const r=R[0];
-    showResult('Área importada: '+r.name,[['Vértices',r.n],['Área',r.area.toFixed(3)+' m²'],['Hectáreas',(r.area/10000).toFixed(4)+' ha'],['Tareas (RD)',(r.area/628.86).toFixed(3)+' ta'],['Perímetro',r.per.toFixed(3)+' m'],['Orden',r.ord],...(r.msg?[['⚠ Aviso',r.msg]]:r.fixed?[['↻ Orden','Se desenredaron cruces sin cortar lados. Verifica en el plano.']]:[])])}
+    showResult('Área importada: '+r.name,[['Vértices',r.n],['Área',r.area.toFixed(3)+' m²'],['Hectáreas',(r.area/10000).toFixed(4)+' ha'],['Tareas (RD)',(r.area/628.86).toFixed(3)+' ta'],['Perímetro',r.per.toFixed(3)+' m'],['Orden',r.ord],...(r.msg?[['⚠ Aviso',r.msg]]:r.fixed?[['↻ Orden','Se desenredaron cruces sin cortar lados.']]:[])])}
   else showResult('Áreas importadas',R.map(r=>[esc(r.name),r.area.toFixed(2)+' m² · '+(r.area/628.86).toFixed(2)+' ta'+(r.cross?' ⚠':r.fixed?' ↻':'')]))
 }
+
+/* ---------- Lector CSV Universal (AUTO, PENZD, PNEZD, ENZ, NEZ, Lat/Lon, encabezados y separadores) ---------- */
 $('csv').addEventListener('change',e=>{
   const files=[...e.target.files];if(!files.length)return;snapshot();let pending=files.length,total=0;
   files.forEach(f=>{const r=new FileReader();r.onload=ev=>{
-    const id=createLayer(f.name.replace(/\.[^/.]+$/,''));const nn=parseCSV(ev.target.result,id,$('fmt').value);total+=nn;if($('autop').checked&&nn>=3)autoPoly(id,f.name.replace(/\.[^/.]+$/,''));
-    if(--pending===0){if(total){zoomExt();commit();showAutoRes()}else{undoStack.pop();alert('No se encontraron puntos válidos. Revisa el orden de columnas.')}}};r.readAsText(f)});
+    const name=f.name.replace(/\.[^/.]+$/,'');
+    const id=createLayer(name);
+    const nn=parseCSV(ev.target.result,id,$('fmt').value);
+    total+=nn;
+    if($('autop').checked&&nn>=3)autoPoly(id,name);
+    if(--pending===0){
+      if(total){zoomExt();switchTab('csv');commit();showAutoRes()}
+      else{undoStack.pop();alert('No se encontraron puntos válidos. Revisa el formato del CSV.')}
+    }
+  };r.readAsText(f)});
   e.target.value=''
 });
-function parseCSV(text,layerId,fmt){
-  const sep=text.includes(';')?';':(text.includes('\t')?'\t':',');let n=0;
-  text.split(/\r?\n/).forEach(raw=>{
-    const c=raw.trim().split(sep).map(s=>s.trim().replace(/^"|"$/g,''));if(c.length<2)return;
-    const num=i=>{const v=parseFloat(c[i]);return isNaN(v)?null:v};
-    let name,a,b,z=0,code='';
-    if(fmt==='XYZ'){a=num(0);b=num(1);z=num(2)||0;if(a===null||b===null)return;var x=a,y=b}
-    else{
-      const named=isNaN(parseFloat(c[0]))||c.length>=4;const o=named?1:0;
-      a=num(o);b=num(o+1);if(a===null||b===null)return;z=num(o+2)||0;code=c[o+3]||'';name=named?c[0]:undefined;
-      var x=fmt==='PENZD'?a:b,y=fmt==='PENZD'?b:a
-    }
-    addPoint(x,y,toH(x,y,z),code,name,layerId);n++
-  });return n
+function detectSep(lines){
+  const sample=lines.slice(0,5).join('\n');
+  const counts={',':(sample.match(/,/g)||[]).length,';':(sample.match(/;/g)||[]).length,'\t':(sample.match(/\t/g)||[]).length};
+  if(counts[';']>counts[',']&&counts[';']>=counts['\t'])return';';
+  if(counts['\t']>counts[',']&&counts['\t']>0)return'\t';
+  if(counts[',']===0)return/\s+/;
+  return','
 }
-function loadDemo(){
-  snapshot();const id=createLayer('Solar_PuertoPlata');
-  const d=[['M1',324480.15,2189520.4,14.25,'MOJON'],['M2',324535.82,2189542.11,15.1,'MOJON'],['M3',324558.4,2189495.6,13.85,'MOJON'],['M4',324498.9,2189472.3,13.4,'MOJON']];
-  const P=d.map(r=>addPoint(r[1],r[2],r[3],r[4],r[0],id));addPoint(324518.5,2189508.2,14.55,'ESTACION','E1',id);
-  S.polylines.push({id:uid('pl_'),layerId:id,ids:P.map(p=>p.id)});
-  S.polys.push({id:uid('pg_'),layerId:id,ids:P.map(p=>p.id)});zoomExt();commit()
+function isHeaderLine(cols){
+  if(!cols.length)return true;
+  const nums=cols.slice(0,4).filter(v=>v!==''&&!isNaN(Number(v)));
+  return nums.length<2
+}
+function parseCSV(text,layerId,fmt){
+  const rawLines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!rawLines.length)return 0;
+  const sep=detectSep(rawLines);
+  const splitRow=l=>l.split(sep).map(s=>s.trim().replace(/^"|"$/g,''));
+  let rows=rawLines.map(splitRow).filter(c=>c.length>=2);
+  if(!rows.length)return 0;
+  if(isHeaderLine(rows[0]))rows.shift();
+  if(!rows.length)return 0;
+
+  let effFmt=fmt;
+  if(effFmt==='AUTO'){
+    const r0=rows[0];
+    const n0=Number(r0[0]),n1=Number(r0[1]),n2=Number(r0[2]);
+    if(r0.length>=4&&!isNaN(n1)&&!isNaN(n2)){
+      if(Math.abs(n1)<=90&&Math.abs(n2)<=180&&Math.abs(n1)+Math.abs(n2)>0)effFmt='PLLD';
+      else if(Math.abs(n1)>1000000&&Math.abs(n2)<1000000)effFmt='PNEZD';
+      else effFmt='PENZD';
+    }else if(r0.length>=2&&!isNaN(n0)&&!isNaN(n1)){
+      if(Math.abs(n0)<=90&&Math.abs(n1)<=180&&Math.abs(n0)+Math.abs(n1)>0)effFmt='LL';
+      else if(Math.abs(n0)>1000000&&Math.abs(n1)<1000000)effFmt='NEZ';
+      else effFmt='ENZ';
+    }else effFmt='PENZD';
+  }
+
+  let n=0;
+  rows.forEach(c=>{
+    const num=i=>{if(i>=c.length||c[i]==='')return null;const v=parseFloat(c[i]);return isNaN(v)?null:v};
+    let name,x,y,z=0,code='';
+    if(effFmt==='XYZ'||effFmt==='ENZ'){x=num(0);y=num(1);z=num(2)||0}
+    else if(effFmt==='NEZ'){y=num(0);x=num(1);z=num(2)||0}
+    else if(effFmt==='LL'){const lat=num(0),lon=num(1);if(lat===null||lon===null)return;const u=llToUtm(lat,lon);x=u.e;y=u.n;z=num(2)||0;code=c[3]||''}
+    else if(effFmt==='PLLD'){name=c[0];const lat=num(1),lon=num(2);if(lat===null||lon===null)return;const u=llToUtm(lat,lon);x=u.e;y=u.n;z=num(3)||0;code=c[4]||''}
+    else if(effFmt==='PNEZD'||effFmt==='PNEZ'){name=c[0];y=num(1);x=num(2);z=num(3)||0;code=c[4]||''}
+    else{name=c[0];x=num(1);y=num(2);z=num(3)||0;code=c[4]||''}
+    if(x===null||y===null)return;
+    addPoint(x,y,toH(x,y,z),code,name||undefined,layerId);n++
+  });
+  return n
+}
+
+/* ---------- Editor y Ordenador de CSV (pestaña CSV) ---------- */
+function getActiveLayerPoints(){
+  const lid=S.active;
+  return lid?S.points.filter(p=>p.layerId===lid):[]
+}
+function reorderActiveLayerPoints(newOrder){
+  const lid=S.active;if(!lid)return;
+  const firstIdx=S.points.findIndex(p=>p.layerId===lid);
+  const others=S.points.filter(p=>p.layerId!==lid);
+  const ins=firstIdx<0?others.length:Math.min(firstIdx,others.length);
+  others.splice(ins,0,...newOrder);
+  S.points=others
+}
+function csvSortByNum(){
+  const pts=getActiveLayerPoints();if(pts.length<2)return;
+  snapshot();reorderActiveLayerPoints(numOrder(pts));csvRebuildPoly(true)
+}
+function csvUntangle(){
+  const pts=getActiveLayerPoints();if(pts.length<4)return;
+  snapshot();const u=untangle2Opt(pts);reorderActiveLayerPoints(u.pts);csvRebuildPoly(true)
+}
+function csvReverse(){
+  const pts=getActiveLayerPoints();if(pts.length<2)return;
+  snapshot();reorderActiveLayerPoints(pts.slice().reverse());csvRebuildPoly(true)
+}
+function csvSwapEN(){
+  const pts=getActiveLayerPoints();if(!pts.length)return;
+  snapshot();pts.forEach(p=>{const t=p.x;p.x=p.y;p.y=t});zoomExt();csvRebuildPoly(true)
+}
+function csvRemoveClose(){
+  const pts=getActiveLayerPoints();if(pts.length<2)return;
+  const thr=0.15,keep=[],removed=[];
+  for(const p of pts){
+    const dup=keep.some(k=>Math.hypot(k.x-p.x,k.y-p.y)<thr);
+    if(dup)removed.push(p);else keep.push(p)
+  }
+  if(!removed.length){alert('No se encontraron puntos a menos de 0.15 m entre sí.');return}
+  if(!confirm(`Se encontraron ${removed.length} punto(s) a menos de 0.15 m:\n${removed.map(r=>r.name).join(', ')}\n¿Deseas eliminarlos?`))return;
+  snapshot();
+  const remIds=new Set(removed.map(r=>r.id));
+  S.points=S.points.filter(p=>!remIds.has(p.id));
+  csvRebuildPoly(true)
+}
+function csvMoveRow(id,dir){
+  const pts=getActiveLayerPoints();
+  const i=pts.findIndex(p=>p.id===id);
+  const j=i+dir;
+  if(i<0||j<0||j>=pts.length)return;
+  snapshot();
+  const tmp=pts[i];pts[i]=pts[j];pts[j]=tmp;
+  reorderActiveLayerPoints(pts);commit()
+}
+function csvDelRow(id){
+  snapshot();delPoint(id);commit()
+}
+function csvEditCell(id,field,val){
+  const p=pt(id);if(!p)return;
+  snapshot();
+  if(field==='name'||field==='code')p[field]=val;
+  else p[field]=parseFloat(val)||0;
+  commit()
+}
+function csvAddRow(){
+  const lid=activeLayer();
+  const pts=getActiveLayerPoints();
+  const last=pts[pts.length-1];
+  const x=last?last.x+5:S.cam.x,y=last?last.y+5:S.cam.y,z=last?last.z:0;
+  snapshot();addPoint(x,y,z,'P',nextName('P'),lid);commit()
+}
+function csvRebuildPoly(skipSnap=false){
+  const lid=S.active;if(!lid)return;
+  const pts=getActiveLayerPoints().filter(q=>String(q.code).toUpperCase()!=='ESTACION');
+  if(pts.length<3){commit();return}
+  if(!skipSnap)snapshot();
+  const lyr=S.layers.find(l=>l.id===lid);
+  S.polys=S.polys.filter(g=>g.layerId!==lid);
+  const ids=cleanPolyPts(pts).map(q=>q.id);
+  const g={id:uid('pg_'),layerId:lid,name:lyr?lyr.name:'Polígono',ids};
+  S.polys.push(g);
+  S.sel={t:'g',id:g.id};
+  commit();polyResult(g)
+}
+function csvExportModified(){
+  const pts=getActiveLayerPoints();
+  if(!pts.length){alert('No hay puntos en la capa activa para exportar.');return}
+  const lyr=S.layers.find(l=>l.id===S.active);
+  const fname=((lyr?lyr.name:'puntos_editados').replace(/[^A-Za-z0-9_-]/g,'_'))+'_ordenado.csv';
+  const rows=pts.map(p=>[p.name,p.x.toFixed(3),p.y.toFixed(3),(p.z||0).toFixed(3),p.code||''].join(','));
+  download(fname,rows.join('\r\n'),'text/csv')
+}
+function csvUI(){
+  const tbody=$('csv-tbody'),diag=$('csv-diag'),cnt=$('csv-count');
+  if(!tbody||!diag)return;
+  const pts=getActiveLayerPoints();
+  cnt.textContent=pts.length;
+  if(!pts.length){
+    diag.className='msg-box';
+    diag.innerHTML='Carga un archivo CSV o usa los puntos de la capa activa para <b>ordenarlos, editar coordenadas, eliminar duplicados</b> y recalcular el área exacta sin cruces.';
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--mut);padding:14px">Sin puntos en la capa activa.</td></tr>';
+    return;
+  }
+  const clean=cleanPolyPts(pts.filter(q=>String(q.code).toUpperCase()!=='ESTACION'));
+  const crossings=clean.length<=350?countAllCrossings(clean):0;
+  const emptyCode=pts.filter(p=>!String(p.code||'').trim()).length;
+  let closePairs=0;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){if(Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y)<0.15)closePairs++}
+  const st=clean.length>=3?polyStats(clean.map(p=>p.id)):{area:0,per:0};
+  const issues=[];
+  if(crossings>0)issues.push(`<b>${crossings} cruce(s)</b> detectado(s) (usa <i>Ordenar por P</i> o <i>Desenredar</i>)`);
+  if(closePairs>0)issues.push(`<b>${closePairs} par(es)</b> a &lt; 0.15 m`);
+  if(emptyCode>0)issues.push(`${emptyCode} sin código`);
+  diag.className='msg-box'+(crossings>0?' msg-warn':'');
+  diag.innerHTML=`Área actual: <b>${st.area.toFixed(2)} m²</b> (${(st.area/628.86).toFixed(2)} ta) · Perím: <b>${st.per.toFixed(2)} m</b>`+(issues.length?`<br>⚠ ${issues.join(' · ')}`:`<br><span style="color:#30d158">✔ Polígono limpio, sin cruces.</span>`);
+
+  tbody.innerHTML=pts.slice(0,300).map((p,idx)=>`
+    <tr>
+      <td style="color:var(--mut)">${idx+1}</td>
+      <td><input value="${esc(p.name)}" onchange="csvEditCell('${p.id}','name',this.value)"></td>
+      <td class="num"><input type="number" step="0.001" value="${p.x.toFixed(3)}" onchange="csvEditCell('${p.id}','x',this.value)"></td>
+      <td class="num"><input type="number" step="0.001" value="${p.y.toFixed(3)}" onchange="csvEditCell('${p.id}','y',this.value)"></td>
+      <td class="num"><input type="number" step="0.001" value="${(p.z||0).toFixed(3)}" onchange="csvEditCell('${p.id}','z',this.value)"></td>
+      <td><input value="${esc(p.code||'')}" onchange="csvEditCell('${p.id}','code',this.value)"></td>
+      <td style="white-space:nowrap;display:flex;gap:2px">
+        <button class="csv-act-btn" title="Subir" onclick="csvMoveRow('${p.id}',-1)">▲</button>
+        <button class="csv-act-btn" title="Bajar" onclick="csvMoveRow('${p.id}',1)">▼</button>
+        <button class="csv-act-btn btn-d" title="Eliminar" onclick="csvDelRow('${p.id}')">✕</button>
+      </td>
+    </tr>
+  `).join('')+(pts.length>300?`<tr><td colspan="7" style="color:var(--mut)">… ${pts.length-300} filas más</td></tr>`:'');
+}
+
+/* ---------- Prueba de Programa: El Cupey, Puerto Plata ---------- */
+function centerOnCupey(){S.cam.x=322450;S.cam.y=2186320;S.cam.z=2.2;updateUI();render()}
+function loadTestMenu(){switchTab('xyz');document.querySelector('aside').classList.add('open');loadCupeyParcela()}
+function loadCupeyParcela(){
+  snapshot();const id=createLayer('ElCupey_Solar');
+  const d=[['M1',322405.20,2186310.50,42.30,'MOJON'],['M2',322462.80,2186328.40,43.10,'MOJON'],['M3',322478.60,2186280.10,41.80,'MOJON'],['M4',322420.10,2186262.70,41.20,'MOJON']];
+  const P=d.map(r=>addPoint(r[1],r[2],r[3],r[4],r[0],id));
+  addPoint(322441.50,2186295.40,42.15,'ESTACION','E1',id);
+  const plId=uid('pl_'),pgId=uid('pg_');
+  S.polylines.push({id:plId,layerId:id,name:'Solar_ElCupey',ids:P.map(p=>p.id),closed:true});
+  S.polys.push({id:pgId,layerId:id,name:'Solar_ElCupey',ids:P.map(p=>p.id)});
+  S.sel={t:'g',id:pgId};zoomExt();commit();polyResult(S.polys.find(x=>x.id===pgId))
+}
+function loadCupeySubdivision(){
+  snapshot();
+  const idA=createLayer('ElCupey_LoteA');
+  const ptsA=[['A1',322380,2186380,44,'MOJON'],['A2',322425,2186380,44.4,'MOJON'],['A3',322425,2186340,43.8,'MOJON'],['A4',322380,2186340,43.5,'MOJON']].map(r=>addPoint(r[1],r[2],r[3],r[4],r[0],idA));
+  S.polylines.push({id:uid('pl_'),layerId:idA,name:'Lote_A_Cupey',ids:ptsA.map(p=>p.id),closed:true});
+  S.polys.push({id:uid('pg_'),layerId:idA,name:'Lote_A_Cupey',ids:ptsA.map(p=>p.id)});
+  const idB=createLayer('ElCupey_LoteB');
+  const ptsB=[['B1',322432,2186380,44.5,'MOJON'],['B2',322480,2186380,45.2,'MOJON'],['B3',322480,2186340,44.6,'MOJON'],['B4',322432,2186340,43.9,'MOJON']].map(r=>addPoint(r[1],r[2],r[3],r[4],r[0],idB));
+  const plB={id:uid('pl_'),layerId:idB,name:'Lote_B_Cupey',ids:ptsB.map(p=>p.id),closed:true};
+  S.polylines.push(plB);S.polys.push({id:uid('pg_'),layerId:idB,name:'Lote_B_Cupey',ids:ptsB.map(p=>p.id)});
+  S.sel={t:'k',id:plB.id};zoomExt();commit();polylineResult(plB)
+}
+function loadCupeyRelieve(){
+  snapshot();const id=createLayer('ElCupey_FincaRelieve');
+  const pts=[['F1',322510,2186360,52.4,'MOJON'],['F2',322585,2186375,64.8,'MOJON'],['F3',322605,2186305,58.2,'MOJON'],['F4',322548,2186270,47.6,'MOJON'],['F5',322495,2186300,45.1,'MOJON']].map(r=>addPoint(r[1],r[2],r[3],r[4],r[0],id));
+  const pl={id:uid('pl_'),layerId:id,name:'Finca_ElCupey',ids:pts.map(p=>p.id),closed:true};
+  S.polylines.push(pl);S.polys.push({id:uid('pg_'),layerId:id,name:'Finca_ElCupey',ids:pts.map(p=>p.id)});
+  S.sel={t:'k',id:pl.id};zoomExt();commit();polylineResult(pl)
 }
 
 /* ---------- Cámara ---------- */
@@ -434,33 +897,54 @@ function zoomExt(){
   S.cam.x=(x0+x1)/2;S.cam.y=(y0+y1)/2;S.cam.z=Math.min(W*.75/Math.max(x1-x0,20),H*.75/Math.max(y1-y0,20),50);render()
 }
 
-/* ---------- Satélite con caché offline (IndexedDB) + fallback multi-zoom ---------- */
-const tiles=new Map();let db=null;
-const rq=indexedDB.open('topotiles',1);
+/* ---------- Mapa de relieve ---------- */
+function hash2(ix,iy){let n=Math.imul(ix,374761393)+Math.imul(iy,668265263);n=(n^(n>>>13));n=Math.imul(n,1274126177);return((n^(n>>>16))>>>0)/4294967295}
+function valueNoise2D(x,y){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1);return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy}
+function fbmRelief(x,y){let sum=0,amp=.5,freq=1,norm=0;for(let o=0;o<4;o++){sum+=amp*valueNoise2D(x*freq,y*freq);norm+=amp;amp*=.5;freq*=2.03}return sum/norm}
+function terrainHeightAt(x,y){
+  const macro=fbmRelief(x*0.00018+13.7,y*0.00018-7.2),ridge=1-Math.abs(fbmRelief(x*0.00065-4.1,y*0.00065+9.4)*2-1),detail=fbmRelief(x*0.0032+21.3,y*0.0032+5.8);
+  let h=macro*0.58+ridge*ridge*0.28+detail*0.14,wSum=0,zSum=0;
+  for(let i=0;i<S.points.length;i++){const p=S.points[i];if(!p.z)continue;const dx=x-p.x,dy=y-p.y,d2=dx*dx+dy*dy;if(d2<40000){const w=1/(1+d2*0.004);wSum+=w;zSum+=p.z*w}}
+  if(wSum>0){const zAvg=zSum/wSum,zNorm=Math.max(0,Math.min(1,0.5+Math.tanh(zAvg/80)*0.35)),blend=Math.min(0.45,wSum*0.35);h=h*(1-blend)+zNorm*blend}
+  return h
+}
+function drawReliefMap(){
+  const rel=$('relief');if(!rel||!rel.checked)return;
+  const op=parseFloat(($('rop')&&$('rop').value)||0.55);if(op<=0)return;
+  const cell=W*H>900000?8:6,cols=Math.ceil(W/cell)+1,rows=Math.ceil(H/cell)+1,Hgrid=new Float32Array(cols*rows);
+  for(let r=0;r<rows;r++){const sy=r*cell;for(let c=0;c<cols;c++){const w=s2w(c*cell,sy);Hgrid[r*cols+c]=terrainHeightAt(w.x,w.y)}}
+  const lx=-0.56,ly=-0.56,lz=0.61,slopeGain=Math.max(4.5,Math.min(18,8.5/Math.pow(Math.max(S.cam.z,0.05),0.12)));
+  ctx.save();ctx.globalAlpha=op;
+  for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){
+    const idx=r*cols+c,h00=Hgrid[idx],dhdx=(Hgrid[idx+1]-h00)*slopeGain,dhdy=(Hgrid[idx+cols]-h00)*slopeGain,invLen=1/Math.hypot(dhdx,dhdy,1);
+    const shade=Math.max(0.18,Math.min(1.15,(-dhdx*lx-dhdy*ly+lz)*invLen)),elev=h00;
+    let R,G,B;
+    if(elev<0.42){const t=elev/0.42;R=34+t*56;G=56+t*44;B=42+t*18}
+    else if(elev<0.72){const t=(elev-0.42)/0.30;R=90+t*74;G=100+t*42;B=60+t*26}
+    else{const t=Math.min(1,(elev-0.72)/0.28);R=164+t*52;G=142+t*58;B=86+t*96}
+    ctx.fillStyle=`rgb(${Math.round(R*shade)},${Math.round(G*shade)},${Math.round(B*shade)})`;
+    ctx.fillRect(c*cell,r*cell,cell+0.6,cell+0.6)
+  }
+  ctx.restore()
+}
+
+/* ---------- Satélite offline ---------- */
+const tiles=new Map();let db=null,cachedCount=0;
+const rq=indexedDB.open('topotiles_v2',1);
 rq.onupgradeneeded=e=>e.target.result.createObjectStore('t');
-rq.onsuccess=e=>{db=e.target.result;render()};
+rq.onsuccess=e=>{db=e.target.result;refreshCacheInfo();render()};
 const dbGet=k=>new Promise(r=>{if(!db)return r(null);try{const q=db.transaction('t').objectStore('t').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}});
-const dbPut=(k,b)=>{try{db&&db.transaction('t','readwrite').objectStore('t').put(b,k)}catch(e){}};
+const dbPut=(k,b)=>{try{if(!db)return;const q=db.transaction('t','readwrite').objectStore('t').put(b,k);q.onsuccess=()=>{cachedCount++;updateCacheLabel()}}catch(e){}};
+function updateCacheLabel(){const el=$('cache-info');if(el)el.textContent=`Teselas offline: ${cachedCount} (${(cachedCount*.025).toFixed(1)} MB)`}
+function refreshCacheInfo(){if(!db)return;try{const q=db.transaction('t').objectStore('t').count();q.onsuccess=()=>{cachedCount=q.result||0;updateCacheLabel()}}catch(e){}}
 const tileUrl=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
 async function loadTile(k,z,x,y){
   let b=await dbGet(k);
-  if(!b&&navigator.onLine){
-    try{
-      const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),6000);
-      const r=await fetch(tileUrl(z,x,y),{signal:ctrl.signal});clearTimeout(tm);
-      if(r.ok){b=await r.blob();dbPut(k,b)}
-    }catch(e){}
-  }
+  if(!b&&navigator.onLine){try{const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),6500);const r=await fetch(tileUrl(z,x,y),{signal:ctrl.signal});clearTimeout(tm);if(r.ok){b=await r.blob();if(b&&b.size>=200)dbPut(k,b)}}catch(e){}}
   if(!b||b.size<200){tiles.set(k,0);return}
-  const im=new Image();
-  im.onload=()=>{tiles.set(k,im);if(tiles.size>700)tiles.delete(tiles.keys().next().value);render()};
-  im.onerror=()=>{tiles.set(k,0)};
-  im.src=URL.createObjectURL(b)
+  const im=new Image();im.onload=()=>{tiles.set(k,im);if(tiles.size>900)tiles.delete(tiles.keys().next().value);render()};im.onerror=()=>{tiles.set(k,0)};im.src=URL.createObjectURL(b)
 }
-function tileZoom(){
-  const c=utmToLL(S.cam.x,S.cam.y);
-  return Math.max(8,Math.min(18,Math.round(Math.log2(156543.03392*Math.cos(c.lat*Math.PI/180)*Math.max(S.cam.z,.02)))))
-}
+function tileZoom(){const c=utmToLL(S.cam.x,S.cam.y);return Math.max(4,Math.min(18,Math.round(Math.log2(156543.03392*Math.cos(c.lat*Math.PI/180)*Math.max(S.cam.z,.005)))))}
 function tileRange(z){
   const T=[[0,0],[W,0],[0,H],[W,H]].map(([sx,sy])=>{const w=s2w(sx,sy),l=utmToLL(w.x,w.y);return lat2tile(l.lat,l.lon,z)});
   const x0=Math.min(...T.map(t=>t.x)),x1=Math.max(...T.map(t=>t.x)),y0=Math.min(...T.map(t=>t.y)),y1=Math.max(...T.map(t=>t.y));
@@ -468,7 +952,7 @@ function tileRange(z){
 }
 function drawSat(){
   const op=parseFloat($('sop').value);if(!$('sat').checked||op<=0)return;
-  const z=tileZoom(),r=tileRange(z);if(r.n>120)return;
+  const z=tileZoom(),r=tileRange(z);if(r.n>160)return;
   ctx.save();ctx.globalAlpha=op;
   for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++){
     const k=`${z}/${y}/${x}`;let im=tiles.get(k);
@@ -476,65 +960,37 @@ function drawSat(){
     const a=tile2ll(x,y,z),b=tile2ll(x+1,y+1,z),u=llToUtm(a.lat,a.lon),v=llToUtm(b.lat,b.lon),p=w2s(u.e,u.n),q=w2s(v.e,v.n),w=q.x-p.x+.6,h=q.y-p.y+.6;
     if(im instanceof Image&&im.naturalWidth>0){ctx.drawImage(im,p.x,p.y,w,h);continue}
     let drawn=false;
-    for(let dz=1;dz<=7;dz++){
-      const zz=z-dz;if(zz<2)break;
-      const xx=x>>dz,yy=y>>dz,k2=`${zz}/${yy}/${xx}`,im2=tiles.get(k2);
+    for(let dz=1;dz<=8;dz++){const zz=z-dz;if(zz<1)break;const xx=x>>dz,yy=y>>dz,k2=`${zz}/${yy}/${xx}`,im2=tiles.get(k2);
       if(im2===undefined){tiles.set(k2,null);loadTile(k2,zz,xx,yy);continue}
-      if(im2 instanceof Image&&im2.naturalWidth>0){
-        const n=2**dz,sw=im2.naturalWidth/n;
-        ctx.drawImage(im2,(x-xx*n)*sw,(y-yy*n)*sw,sw,sw,p.x,p.y,w,h);
-        drawn=true;break
-      }
-    }
-    if(!drawn){
-      ctx.fillStyle='rgba(30,41,59,.35)';ctx.fillRect(p.x,p.y,w,h);
-      ctx.strokeStyle='rgba(148,163,184,.12)';ctx.strokeRect(p.x,p.y,w,h)
-    }
+      if(im2 instanceof Image&&im2.naturalWidth>0){const n=2**dz,sw=im2.naturalWidth/n;ctx.drawImage(im2,(x-xx*n)*sw,(y-yy*n)*sw,sw,sw,p.x,p.y,w,h);drawn=true;break}}
+    if(!drawn){ctx.fillStyle='rgba(15,23,42,.22)';ctx.fillRect(p.x,p.y,w,h)}
   }
   ctx.restore()
 }
-async function dlZone(){
-  if(!navigator.onLine){alert('Necesitas internet para guardar la zona. Hazlo antes de salir a campo.');return}
-  const zc=tileZoom(),list=[];
-  for(let z=Math.max(10,zc-1);z<=Math.min(18,zc+2);z++){
-    const r=tileRange(z);
-    for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++)list.push([z,x,y])
-  }
-  if(list.length>1800){alert(`La zona abarca ${list.length} teselas. Acércate un poco más a tu terreno y vuelve a tocar Guardar zona offline.`);return}
-  if(!confirm(`Guardar ${list.length} teselas (~${(list.length*.025).toFixed(1)} MB) en el teléfono para uso sin internet?`))return;
+async function cacheZoomList(zMin,zMax,maxTiles,label){
+  if(!navigator.onLine){alert('No hay conexión a internet.');return}
+  const zc=tileZoom(),list=[],seen=new Set();
+  for(let z=Math.max(6,zc+zMin);z<=Math.min(18,zc+zMax);z++){const r=tileRange(z);for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++){const k=`${z}/${y}/${x}`;if(!seen.has(k)){seen.add(k);list.push([z,x,y])}}}
+  if(list.length>maxTiles){alert(`La zona abarca ${list.length} teselas (límite ${maxTiles}).`);return}
+  if(!confirm(`${label}: guardar hasta ${list.length} teselas (~${(list.length*.025).toFixed(1)} MB)?`))return;
   const total=list.length;let done=0,ok=0;
-  const job=async()=>{
-    while(list.length){
-      const[z,x,y]=list.pop(),k=`${z}/${y}/${x}`;
-      if(await dbGet(k)){ok++}
-      else{
-        try{
-          const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),6000);
-          const r=await fetch(tileUrl(z,x,y),{signal:ctrl.signal});clearTimeout(tm);
-          if(r.ok){const bl=await r.blob();if(bl.size>200){dbPut(k,bl);ok++}}
-        }catch(e){}
-      }
-      $('nt').textContent=`Guardando zona offline… ${++done}/${total}`
-    }
-  };
+  const job=async()=>{while(list.length){const[z,x,y]=list.pop(),k=`${z}/${y}/${x}`;if(await dbGet(k))ok++;else{try{const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),6500);const r=await fetch(tileUrl(z,x,y),{signal:ctrl.signal});clearTimeout(tm);if(r.ok){const bl=await r.blob();if(bl.size>200){dbPut(k,bl);ok++}}}catch(e){}}$('nt').textContent=`Guardando… ${++done}/${total}`}};
   await Promise.all([1,2,3,4,5,6,7,8].map(job));
-  netStatus();tiles.forEach((v,k)=>{if(v===0)tiles.delete(k)});render();
-  alert(`Listo: ${ok} de ${total} teselas guardadas en memoria offline.`)
+  netStatus();refreshCacheInfo();tiles.forEach((v,k)=>{if(v===0)tiles.delete(k)});render();alert(`Listo: ${ok} de ${total} teselas guardadas.`)
 }
-function netStatus(){const on=navigator.onLine;$('nd').style.background=on?'var(--ok)':'var(--warn)';$('nt').textContent=on?'En línea · caché satelital activa':'Sin conexión · mapa interno y caché offline activos'}
+function dlZone(){return cacheZoomList(-2,2,2200,'Zona actual')}
+function dlWideZone(){return cacheZoomList(-4,2,3200,'Cobertura amplia')}
+function netStatus(){const on=navigator.onLine;$('nd').style.background=on?'var(--ok)':'var(--warn)';$('nt').textContent=on?'En línea':'Sin conexión (offline)'}
 window.addEventListener('online',()=>{tiles.forEach((v,k)=>{if(v===0)tiles.delete(k)});netStatus();render()});
 window.addEventListener('offline',()=>{netStatus()});
 
-/* ---------- Geometría y medición de polilíneas ---------- */
-const dms=d=>{let g=Math.floor(d),m=Math.floor((d-g)*60),s=((d-g)*60-m)*60;if(s>=59.95){s=0;m++}if(m>=60){m=0;g++}return `${g}°${String(m).padStart(2,'0')}'${s.toFixed(1).padStart(4,'0')}"`};
+/* ---------- Geometría y cálculos ---------- */
+const dms=d=>{let g=Math.floor(d),m=Math.floor((d-g)*60),s=((d-g)*60-m)*60;if(s>=59.95){s=0;m++}if(m>=60){m=0;g++}return`${g}°${String(m).padStart(2,'0')}'${s.toFixed(1).padStart(4,'0')}"`};
 const azim=(a,b)=>((Math.atan2(b.x-a.x,b.y-a.y)*180/Math.PI)+360)%360;
-function lineStats(ids){
+function lineStats(ids,closed=false){
   const P=ids.map(pt).filter(Boolean);let len=0,dzTot=0;const segs=[];
-  for(let i=0;i<P.length-1;i++){
-    const a=P[i],b=P[i+1],hd=Math.hypot(b.x-a.x,b.y-a.y),dz=(b.z||0)-(a.z||0),az=azim(a,b);
-    len+=hd;dzTot+=dz;
-    segs.push({from:a.name,to:b.name,hd,dz,az,slope:hd?(dz/hd*100):0})
-  }
+  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],hd=Math.hypot(b.x-a.x,b.y-a.y),dz=(b.z||0)-(a.z||0),az=azim(a,b);len+=hd;dzTot+=dz;segs.push({from:a.name,to:b.name,hd,dz,az,slope:hd?(dz/hd*100):0})}
+  if(closed&&P.length>=3){const a=P[P.length-1],b=P[0],hd=Math.hypot(b.x-a.x,b.y-a.y),dz=(b.z||0)-(a.z||0),az=azim(a,b);len+=hd;dzTot+=dz;segs.push({from:a.name,to:b.name,hd,dz,az,slope:hd?(dz/hd*100):0,closing:true})}
   return{P,len,dzTot,segs}
 }
 function polyStats(ids){
@@ -542,24 +998,52 @@ function polyStats(ids){
   for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q.x*r.y-r.x*q.y;per+=Math.hypot(r.x-q.x,r.y-q.y)}
   return{P,area:Math.abs(a)/2,per}
 }
+function polylineCentroid(ids){
+  const P=ids.map(pt).filter(Boolean);if(!P.length)return null;
+  if(P.length===1)return{x:P[0].x,y:P[0].y,z:P[0].z||0};
+  let sumLen=0,wx=0,wy=0,wz=0;
+  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b.x-a.x,b.y-a.y);if(d>1e-9){sumLen+=d;wx+=d*((a.x+b.x)/2);wy+=d*((a.y+b.y)/2);wz+=d*(((a.z||0)+(b.z||0))/2)}}
+  return sumLen>1e-9?{x:wx/sumLen,y:wy/sumLen,z:wz/sumLen}:{x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length,z:P.reduce((s,p)=>s+(p.z||0),0)/P.length}
+}
+function polygonCentroid(ids){
+  const P=cleanPolyPts(ids.map(pt).filter(Boolean));if(!P.length)return null;
+  let area2=0,cx=0,cy=0;
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],cr=a.x*b.y-b.x*a.y;area2+=cr;cx+=(a.x+b.x)*cr;cy+=(a.y+b.y)*cr}
+  const zAvg=P.reduce((s,p)=>s+(p.z||0),0)/P.length;
+  return Math.abs(area2)>1e-9?{x:cx/(3*area2),y:cy/(3*area2),z:zAvg}:{x:P.reduce((s,p)=>s+p.x,0)/P.length,y:P.reduce((s,p)=>s+p.y,0)/P.length,z:zAvg}
+}
+function distToPolyBoundary(P,x,y){let minD=Infinity;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;let t=l2?((x-a.x)*dx+(y-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(x-(a.x+t*dx),y-(a.y+t*dy));if(d<minD)minD=d}return minD}
+function polygonInteriorCentroid(ids){
+  const P=cleanPolyPts(ids.map(pt).filter(Boolean)),c=polygonCentroid(ids);if(!c||P.length<3)return c;
+  if(inPoly(P,c.x,c.y))return{...c,inside:true};
+  let xs=P.map(p=>p.x),ys=P.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),best=null,bestDist=-1;
+  const evalCand=(qx,qy)=>{if(!inPoly(P,qx,qy))return;const md=distToPolyBoundary(P,qx,qy);if(md>bestDist){bestDist=md;best={x:qx,y:qy,z:c.z,inside:true}}};
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];for(const f of [0.25,0.5,0.75]){const mx=a.x+(b.x-a.x)*f,my=a.y+(b.y-a.y)*f;for(const t of [0.2,0.4,0.6,0.8,0.95])evalCand(mx+(c.x-mx)*t,my+(c.y-my)*t)}}
+  const N=28;for(let ix=0;ix<=N;ix++)for(let iy=0;iy<=N;iy++)evalCand(minX+(maxX-minX)*(ix/N),minY+(maxY-minY)*(iy/N));
+  return best||c
+}
 const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i].y>y)!=(P[j].y>y)&&x<(P[j].x-P[i].x)*(y-P[i].y)/(P[j].y-P[i].y)+P[i].x)c=!c;return c};
+
 function showResult(title,rows){$('rt').textContent=title;$('rb').innerHTML=rows.map(r=>`<span>${r[0]}</span><b>${r[1]}</b>`).join('');$('fr').style.display='block'}
 function measureResult(a,b){
   const hd=Math.hypot(b.x-a.x,b.y-a.y),dz=(b.z||0)-(a.z||0),sd=Math.hypot(hd,dz),az=azim(a,b);
   showResult('Distancia y rumbo',[['De → A',(a.name||'P1')+' → '+(b.name||'P2')],['Dist. horizontal',hd.toFixed(3)+' m'],['Dist. inclinada',sd.toFixed(3)+' m'],['Desnivel (ΔZ)',dz.toFixed(3)+' m'],['Pendiente',hd?(dz/hd*100).toFixed(2)+' %':'—'],['Azimut',dms(az)+' ('+az.toFixed(4)+'°)'],['Contra-azimut',dms((az+180)%360)],['ΔE / ΔN',(b.x-a.x).toFixed(3)+' / '+(b.y-a.y).toFixed(3)]])
 }
 function polylineResult(pl){
-  const st=lineStats(pl.ids);
-  const rows=[['Tramos',st.segs.length],['Longitud total',st.len.toFixed(3)+' m'],['Desnivel total',st.dzTot.toFixed(3)+' m']];
-  st.segs.slice(0,12).forEach((s,i)=>{
-    rows.push([`Tramo ${i+1} (${esc(s.from)}→${esc(s.to)})`,`${s.hd.toFixed(2)} m · ${s.az.toFixed(1)}°`])
-  });
-  if(st.segs.length>12)rows.push(['Tramos extra',`+${st.segs.length-12} tramos`]);
-  showResult('Medición de polilínea',rows)
+  const st=lineStats(pl.ids,!!pl.closed),c=pl.closed?polygonInteriorCentroid(pl.ids):polylineCentroid(pl.ids);
+  const rows=[['Polilínea',esc(pl.name||pl.id)],['Estado',pl.closed?'✔ Cerrada exacta':'Abierta'],['Vértices',st.P.length],['Tramos',st.segs.length],[pl.closed?'Perímetro exacto':'Longitud total',st.len.toFixed(3)+' m']];
+  if(pl.closed&&st.P.length>=3){const ps=polyStats(pl.ids);rows.push(['Área',ps.area.toFixed(3)+' m²']);rows.push(['Tareas (RD)',(ps.area/628.86).toFixed(3)+' ta'])}
+  else rows.push(['Desnivel total',st.dzTot.toFixed(3)+' m']);
+  if(c)rows.push(['Centroide',`E ${c.x.toFixed(3)} · N ${c.y.toFixed(3)}`]);
+  st.segs.slice(0,8).forEach((s,i)=>rows.push([`${s.closing?'Cierre':'T'+(i+1)} (${esc(s.from)}→${esc(s.to)})`,`${s.hd.toFixed(2)} m · ${dms(s.az)}`]));
+  if(st.segs.length>8)rows.push(['Tramos extra',`+${st.segs.length-8} tramos`]);
+  showResult('Medición: '+esc(pl.name||'Polilínea'),rows)
 }
 function polyResult(g){
-  const s=polyStats(g.ids);
-  showResult('Área del polígono',[['Vértices',s.P.length],['Área',s.area.toFixed(3)+' m²'],['Hectáreas',(s.area/10000).toFixed(4)+' ha'],['Tareas (RD)',(s.area/628.86).toFixed(3)+' ta'],['Perímetro',s.per.toFixed(3)+' m']])
+  const s=polyStats(g.ids),c=polygonInteriorCentroid(g.ids);
+  const rows=[['Polígono',esc(g.name||'Polígono')],['Vértices',s.P.length],['Área',s.area.toFixed(3)+' m²'],['Hectáreas',(s.area/10000).toFixed(4)+' ha'],['Tareas (RD)',(s.area/628.86).toFixed(3)+' ta'],['Perímetro exacto',s.per.toFixed(3)+' m']];
+  if(c)rows.push(['Centroide interior',`E ${c.x.toFixed(3)} · N ${c.y.toFixed(3)}`]);
+  showResult('Área del polígono',rows)
 }
 function measureSelected(){
   const s=S.sel;if(!s)return;
@@ -569,522 +1053,310 @@ function measureSelected(){
   else if(s.t==='p'){const p=pt(s.id);if(p)showResult('Coordenadas '+esc(p.name),[['Este (X)',p.x.toFixed(3)+' m'],['Norte (Y)',p.y.toFixed(3)+' m'],['Cota (Z)',p.z.toFixed(3)+' m'],['Código',esc(p.code||'—')]])}
 }
 
-/* ---------- Mapa interno offline + cuadrícula UTM 19N ---------- */
+/* ---------- Polilíneas ---------- */
+function askName(title,defName){const v=prompt(title,defName);return v===null?defName:(v.trim()||defName)}
+function startPolylineTool(){if(S.points.length<2){alert('Primero crea al menos 2 puntos.');return}S.draw=[];S.sel=null;setTool('line');switchTab('pline');updateUI();render()}
+function startPolylineConsecutive(){
+  const lid=activeLayer(),pts=S.points.filter(p=>p.layerId===lid&&String(p.code).toUpperCase()!=='ESTACION'),pool=pts.length>=2?pts:S.points;
+  if(pool.length<2){alert('Necesitas al menos 2 puntos.');return}
+  const nm=askName('Nombre para la nueva polilínea:','PL_'+(S.polylines.length+1));
+  snapshot();const pl={id:uid('pl_'),layerId:lid,name:nm,ids:pool.map(p=>p.id),closed:false};
+  S.polylines.push(pl);S.sel={t:'k',id:pl.id};S.draw=[];setTool('select');polylineResult(pl);commit()
+}
+function getTargetPolyline(){if(S.sel&&S.sel.t==='k')return S.polylines.find(x=>x.id===S.sel.id)||null;return S.polylines.length?S.polylines[S.polylines.length-1]:null}
+function getTargetPolygon(){if(S.sel&&S.sel.t==='g')return S.polys.find(x=>x.id===S.sel.id)||null;return S.polys.length?S.polys[S.polys.length-1]:null}
+function measureActivePolyline(){if(S.draw.length>=2){polylineResult({id:'draft',name:'Trazo actual',ids:S.draw.map(p=>p.id),closed:false});return}const pl=getTargetPolyline();if(!pl){alert('Selecciona o crea una polilínea.');return}S.sel={t:'k',id:pl.id};polylineResult(pl);updateUI();render()}
+function nextCentroidName(prefix){let n=1;while(S.points.some(p=>p.name===prefix+n))n++;return prefix+n}
+function createCentroidFromDraft(){if(S.draw.length<2){alert('Selecciona al menos 2 puntos.');return}const c=polylineCentroid(S.draw.map(p=>p.id));if(!c)return;snapshot();const p=addPoint(c.x,c.y,c.z,'CENTROIDE_PL',nextCentroidName('CPL_'),S.draw[0].layerId||activeLayer());S.sel={t:'p',id:p.id};commit();showResult('Centroide creado',[['Punto',esc(p.name)],['Este (X)',p.x.toFixed(3)+' m'],['Norte (Y)',p.y.toFixed(3)+' m']])}
+function createCentroidFromPolyline(){const pl=getTargetPolyline();if(!pl){alert('Selecciona una polilínea.');return}const c=pl.closed?polygonInteriorCentroid(pl.ids):polylineCentroid(pl.ids);if(!c)return;snapshot();const p=addPoint(c.x,c.y,c.z,'CENTROIDE_PL',nextCentroidName('CPL_'),pl.layerId||activeLayer());S.sel={t:'p',id:p.id};commit();showResult('Centroide de polilínea',[['Punto',esc(p.name)],['Este (X)',p.x.toFixed(3)+' m'],['Norte (Y)',p.y.toFixed(3)+' m']])}
+function closePolylineDraftToPoly(withCentroid){
+  if(S.draw.length<3){alert('Necesitas al menos 3 puntos.');return}
+  const name=askName('Cierre exacto. Nombre para esta polilínea:','PL_'+(S.polylines.length+1));
+  snapshot();const lid=S.draw[0].layerId||activeLayer(),ids=S.draw.map(p=>p.id);
+  const pl={id:uid('pl_'),layerId:lid,name,ids,closed:true};S.polylines.push(pl);S.polys.push({id:uid('pg_'),layerId:lid,name,ids});
+  if(withCentroid){const c=polygonInteriorCentroid(ids);if(c)addPoint(c.x,c.y,c.z,'CENTROIDE_PG',nextCentroidName('CPG_'),lid)}
+  S.draw=[];S.sel={t:'k',id:pl.id};setTool('select');commit();polylineResult(pl)
+}
+function closePolylineToPolygon(withCentroid){
+  if(S.draw.length>=3){closePolylineDraftToPoly(withCentroid);return}
+  const pl=getTargetPolyline();if(!pl||pl.ids.length<3){alert('Selecciona una polilínea con al menos 3 puntos.');return}
+  const name=askName('Nombre para la polilínea cerrada:',pl.name||'PL_'+S.polylines.length);
+  snapshot();pl.closed=true;pl.name=name;const g={id:uid('pg_'),layerId:pl.layerId||activeLayer(),name,ids:pl.ids.slice()};S.polys.push(g);
+  if(withCentroid){const c=polygonInteriorCentroid(g.ids);if(c)addPoint(c.x,c.y,c.z,'CENTROIDE_PG',nextCentroidName('CPG_'),g.layerId)}
+  S.sel={t:'k',id:pl.id};commit();polylineResult(pl)
+}
+function addInteriorCentroidToPolygon(){const g=getTargetPolygon();if(!g)return;const c=polygonInteriorCentroid(g.ids);if(!c)return;snapshot();const p=addPoint(c.x,c.y,c.z,'CENTROIDE_INT',nextCentroidName('CTR_'),g.layerId||activeLayer());S.sel={t:'p',id:p.id};commit();showResult('Centroide interior',[['Punto',esc(p.name)],['Este (X)',p.x.toFixed(3)+' m'],['Norte (Y)',p.y.toFixed(3)+' m']])}
+function createCentroidFromPolygon(interior){const g=getTargetPolygon();if(!g)return;const c=interior?polygonInteriorCentroid(g.ids):polygonCentroid(g.ids);if(!c)return;snapshot();const p=addPoint(c.x,c.y,c.z,'CENTROIDE_PG',nextCentroidName('CTR_'),g.layerId||activeLayer());S.sel={t:'p',id:p.id};commit();showResult('Centroide de polígono',[['Punto',esc(p.name)],['Este (X)',p.x.toFixed(3)+' m'],['Norte (Y)',p.y.toFixed(3)+' m']])}
+function renamePolyline(id){const pl=S.polylines.find(x=>x.id===id);if(!pl)return;const n=prompt('Nuevo nombre:',pl.name||'Polilínea');if(n&&n.trim()){snapshot();pl.name=n.trim();commit()}}
+function renamePolygon(id){const g=S.polys.find(x=>x.id===id);if(!g)return;const n=prompt('Nuevo nombre:',g.name||'Polígono');if(n&&n.trim()){snapshot();g.name=n.trim();commit()}}
+
+/* ---------- Mapa interno y renderizado ---------- */
 function drawInternalMap(){
   if(!$('intmap').checked)return;
   let step=100;for(const s of [1,2,5,10,20,50,100,250,500,1000,2500,5000])if(s*S.cam.z>=65){step=s;break}
   const tl=s2w(0,0),br=s2w(W,H);
-  ctx.save();
-  ctx.fillStyle='#10151d';
-  if(!$('sat').checked||parseFloat($('sop').value)===0)ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.fillStyle='#090b0f';
+  if((!$('sat').checked||parseFloat($('sop').value)===0)&&(!$('relief').checked||parseFloat($('rop').value)===0))ctx.fillRect(0,0,W,H);
   const sub=step>=10?step/5:0;
   if(sub&&sub*S.cam.z>=16){
-    ctx.strokeStyle='rgba(148,163,184,.06)';ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;
     for(let x=Math.floor(tl.x/sub)*sub;x<=br.x;x+=sub){const sx=w2s(x,0).x;ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx,H);ctx.stroke()}
     for(let y=Math.floor(br.y/sub)*sub;y<=tl.y;y+=sub){const sy=w2s(0,y).y;ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(W,sy);ctx.stroke()}
   }
-  ctx.strokeStyle='rgba(148,163,184,.16)';ctx.fillStyle='rgba(203,213,225,.78)';ctx.font='10px monospace';ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(255,255,255,.16)';ctx.fillStyle='rgba(245,245,247,.82)';ctx.font='10px -apple-system,monospace';ctx.lineWidth=1;
   for(let x=Math.floor(tl.x/step)*step;x<=br.x;x+=step){const sx=w2s(x,0).x;ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx,H);ctx.stroke();ctx.fillText(x.toFixed(0)+'E',sx+3,H-8)}
   for(let y=Math.floor(br.y/step)*step;y<=tl.y;y+=step){const sy=w2s(0,y).y;ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(W,sy);ctx.stroke();ctx.fillText(y.toFixed(0)+'N',6,sy-4)}
-  const barPx=100,meters=Math.max(1,Math.round(barPx/S.cam.z));
-  const bx=14,by=H-28;
-  ctx.fillStyle='rgba(15,23,42,.82)';ctx.fillRect(bx-4,by-14,barPx+54,20);
-  ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+barPx,by);ctx.moveTo(bx,by-4);ctx.lineTo(bx,by+4);ctx.moveTo(bx+barPx,by-4);ctx.lineTo(bx+barPx,by+4);ctx.stroke();
-  ctx.fillStyle='#e2e8f0';ctx.font='bold 10px sans-serif';ctx.fillText(`${meters} m`,bx+barPx+6,by+3);
+  const barPx=100,meters=Math.max(1,Math.round(barPx/S.cam.z)),bx=14,by=H-28;
+  ctx.fillStyle='rgba(28,28,30,.78)';ctx.fillRect(bx-6,by-14,barPx+56,22);
+  ctx.strokeStyle='#0a84ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+barPx,by);ctx.moveTo(bx,by-4);ctx.lineTo(bx,by+4);ctx.moveTo(bx+barPx,by-4);ctx.lineTo(bx+barPx,by+4);ctx.stroke();
+  ctx.fillStyle='#f5f5f7';ctx.font='bold 10px -apple-system,sans-serif';ctx.fillText(`${meters} m`,bx+barPx+7,by+3);
   ctx.restore()
 }
 function render(){drawBase();drawOverlay()}
 function drawBase(){
-  ctx.clearRect(0,0,W,H);drawInternalMap();drawSat();
+  ctx.clearRect(0,0,W,H);
+  drawReliefMap();drawSat();drawInternalMap();
   const inDraw=S.draw.length>0&&S.tool!=='measure';
   $('tb').style.display=inDraw?'flex':'none';
   $('tb-undo-pt').style.display=S.draw.length>1?'flex':'none';
   $('tbf').style.display=S.tool==='line'&&S.draw.length>=2?'flex':'none';
+  $('tb-pline-cent').style.display=S.tool==='line'&&S.draw.length>=2?'flex':'none';
+  $('tb-pline-close').style.display=S.tool==='line'&&S.draw.length>=3?'flex':'none';
   $('tbc').style.display=S.tool==='polygon'&&S.draw.length>=3?'flex':'none';
 
-  const LM=new Map(S.layers.map(l=>[l.id,l])),PM=new Map(S.points.map(p=>[p.id,p])),labels=$('lbl').checked;
-  const isSel=(t,id)=>S._s.has(t+':'+id);
-
+  const LM=new Map(S.layers.map(l=>[l.id,l])),PM=new Map(S.points.map(p=>[p.id,p])),labels=$('lbl').checked,isSel=(t,id)=>S._s.has(t+':'+id);
   S.polys.forEach(g=>{
     const l=LM.get(g.layerId);if(!l||!l.visible)return;const P=g.ids.map(i=>PM.get(i)).filter(Boolean);if(P.length<3)return;
     ctx.beginPath();P.forEach((p,i)=>{const s=w2s(p.x,p.y);i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y)});ctx.closePath();
-    ctx.globalAlpha=.18;ctx.fillStyle=l.color;ctx.fill();ctx.globalAlpha=1;
-    const hov=S.hg&&S.hg.id===g.id;
-    ctx.strokeStyle=isSel('g',g.id)?'#fff':(hov&&S.tool==='erase'?'#ef4444':l.color);ctx.lineWidth=isSel('g',g.id)||hov?3:1.5;ctx.stroke();
-    if(labels){const c=w2s(P.reduce((a,p)=>a+p.x,0)/P.length,P.reduce((a,p)=>a+p.y,0)/P.length);
-      ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=2.5;
-      const t=polyStats(g.ids).area.toFixed(2)+' m²';ctx.strokeText(t,c.x,c.y);ctx.fillText(t,c.x,c.y);ctx.textAlign='left'}
+    ctx.globalAlpha=.2;ctx.fillStyle=l.color;ctx.fill();ctx.globalAlpha=1;
+    const hov=S.hg&&S.hg.id===g.id;ctx.strokeStyle=isSel('g',g.id)?'#fff':(hov&&S.tool==='erase'?'#ff453a':l.color);ctx.lineWidth=isSel('g',g.id)||hov?3:1.8;ctx.stroke();
+    if(labels){const ic=polygonInteriorCentroid(g.ids),c=w2s(ic?ic.x:P.reduce((a,p)=>a+p.x,0)/P.length,ic?ic.y:P.reduce((a,p)=>a+p.y,0)/P.length);
+      ctx.font='600 11.5px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.88)';ctx.lineWidth=3;
+      const t=(g.name?g.name+' · ':'')+polyStats(g.ids).area.toFixed(2)+' m²';ctx.strokeText(t,c.x,c.y);ctx.fillText(t,c.x,c.y);ctx.textAlign='left'}
   });
-
   S.polylines.forEach(pl=>{
     const l=LM.get(pl.layerId);if(!l||!l.visible)return;const P=pl.ids.map(i=>PM.get(i)).filter(Boolean);if(P.length<2)return;
     const hov=S.hpl&&S.hpl.id===pl.id,sel=isSel('k',pl.id);
-    ctx.beginPath();P.forEach((p,i)=>{const s=w2s(p.x,p.y);i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y)});
-    ctx.strokeStyle=sel?'#fff':(hov&&S.tool==='erase'?'#ef4444':l.color);ctx.lineWidth=sel||hov?3.5:2.2;ctx.stroke();
-    const st=lineStats(pl.ids);
-    if(labels&&st.len>0){
-      const mid=P[Math.floor(P.length/2)],sm=w2s(mid.x,mid.y);
-      ctx.font='bold 10.5px sans-serif';ctx.fillStyle='#fde68a';ctx.strokeStyle='rgba(0,0,0,.88)';ctx.lineWidth=2.5;
-      const txt=`L: ${st.len.toFixed(2)} m`;ctx.strokeText(txt,sm.x+8,sm.y-8);ctx.fillText(txt,sm.x+8,sm.y-8)
-    }
+    ctx.beginPath();P.forEach((p,i)=>{const s=w2s(p.x,p.y);i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y)});if(pl.closed&&P.length>=3)ctx.closePath();
+    ctx.strokeStyle=sel?'#fff':(hov&&S.tool==='erase'?'#ff453a':l.color);ctx.lineWidth=sel||hov?3.8:2.5;ctx.stroke();
+    const st=lineStats(pl.ids,!!pl.closed);
+    if(labels&&st.len>0){const mid=P[Math.floor(P.length/2)],sm=w2s(mid.x,mid.y);ctx.font='600 10.5px -apple-system,sans-serif';ctx.fillStyle=pl.closed?'#30d158':'#ffd60a';ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=2.5;
+      const txt=`${pl.name||'PL'} ${pl.closed?'[C]':'[A]'} · ${st.len.toFixed(2)} m`;ctx.strokeText(txt,sm.x+8,sm.y-10);ctx.fillText(txt,sm.x+8,sm.y-10)}
   });
-
   S.lines.forEach(ln=>{
     const l=LM.get(ln.layerId),a=PM.get(ln.p1),b=PM.get(ln.p2);if(!l||!l.visible||!a||!b)return;
     const s1=w2s(a.x,a.y),s2=w2s(b.x,b.y),hov=S.hl&&S.hl.id===ln.id;
-    ctx.beginPath();ctx.moveTo(s1.x,s1.y);ctx.lineTo(s2.x,s2.y);
-    ctx.strokeStyle=isSel('l',ln.id)?'#fff':(hov&&S.tool==='erase'?'#ef4444':l.color);ctx.lineWidth=isSel('l',ln.id)||hov?3.5:2;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s1.x,s1.y);ctx.lineTo(s2.x,s2.y);ctx.strokeStyle=isSel('l',ln.id)?'#fff':(hov&&S.tool==='erase'?'#ff453a':l.color);ctx.lineWidth=isSel('l',ln.id)||hov?3.5:2;ctx.stroke();
     const d=Math.hypot(b.x-a.x,b.y-a.y);
-    if(labels&&d*S.cam.z>55){const mx=(s1.x+s2.x)/2,my=(s1.y+s2.y)/2;ctx.fillStyle='rgba(13,16,21,.75)';ctx.fillRect(mx-26,my-8,52,14);
-      ctx.fillStyle='#e2e8f0';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(d.toFixed(2)+' m',mx,my+3);ctx.textAlign='left'}
+    if(labels&&d*S.cam.z>55){const mx=(s1.x+s2.x)/2,my=(s1.y+s2.y)/2;ctx.fillStyle='rgba(28,28,30,.85)';ctx.fillRect(mx-26,my-8,52,15);ctx.fillStyle='#f5f5f7';ctx.font='10px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillText(d.toFixed(2)+' m',mx,my+3);ctx.textAlign='left'}
   });
-
   if(S.draw.length){
     ctx.beginPath();S.draw.forEach((p,i)=>{const s=w2s(p.x,p.y);i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y)});
-    const t=S.hp||S.mouse,st=w2s(t.x,t.y);ctx.lineTo(st.x,st.y);
-    ctx.strokeStyle='#f59e0b';ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
-    const last=S.draw[S.draw.length-1];ctx.fillStyle='#f59e0b';ctx.font='bold 11px sans-serif';
-    ctx.fillText(Math.hypot(t.x-last.x,t.y-last.y).toFixed(2)+' m',st.x+10,st.y-8)
+    if(S.tool!=='line'){const t=S.hp||S.mouse,st=w2s(t.x,t.y);ctx.lineTo(st.x,st.y);const last=S.draw[S.draw.length-1];ctx.fillStyle='#ffd60a';ctx.font='bold 11px -apple-system,sans-serif';ctx.fillText(Math.hypot(t.x-last.x,t.y-last.y).toFixed(2)+' m',st.x+10,st.y-8)}
+    else if(S.hp){const st=w2s(S.hp.x,S.hp.y);ctx.lineTo(st.x,st.y);const last=S.draw[S.draw.length-1];ctx.fillStyle='#30d158';ctx.font='bold 11px -apple-system,sans-serif';const isClose=S.draw.length>=3&&S.hp.id===S.draw[0].id;ctx.fillText(isClose?'⬡ CERRAR EXACTA en '+S.hp.name:Math.hypot(S.hp.x-last.x,S.hp.y-last.y).toFixed(2)+' m → '+S.hp.name,st.x+10,st.y-8)}
+    ctx.strokeStyle=S.tool==='line'?'#30d158':'#ffd60a';ctx.setLineDash([5,5]);ctx.lineWidth=2.2;ctx.stroke();ctx.setLineDash([]);
+    S.draw.forEach((p,idx)=>{const sp=w2s(p.x,p.y);ctx.beginPath();ctx.arc(sp.x,sp.y,idx===0?8:6.5,0,7);ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=idx===0?'#ffd60a':'#30d158';ctx.stroke();ctx.fillStyle=idx===0?'#ffd60a':'#30d158';ctx.font='bold 10px -apple-system,sans-serif';ctx.fillText(idx===0?'INICIO':'#'+(idx+1),sp.x+9,sp.y+12)})
   }
-
   S.points.forEach(p=>{
-    const l=LM.get(p.layerId);if(!l||!l.visible)return;const s=w2s(p.x,p.y);
-    if(s.x<-40||s.x>W+40||s.y<-40||s.y>H+40)return;
-    const sel=isSel('p',p.id),hov=S.hp&&S.hp.id===p.id;
-    if(sel||hov){ctx.beginPath();ctx.arc(s.x,s.y,10,0,7);ctx.strokeStyle=hov&&S.tool==='erase'?'#ef4444':'#f59e0b';ctx.lineWidth=2;ctx.stroke()}
-    ctx.fillStyle=sel?'#fff':l.color;ctx.beginPath();ctx.arc(s.x,s.y,4,0,7);ctx.fill();ctx.strokeStyle='#090d16';ctx.lineWidth=1;ctx.stroke();
-    if(labels){
-      ctx.font='bold 11px sans-serif';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=2.5;
+    const l=LM.get(p.layerId);if(!l||!l.visible)return;const s=w2s(p.x,p.y);if(s.x<-40||s.x>W+40||s.y<-40||s.y>H+40)return;
+    const isCtr=/^CENTROIDE/i.test(p.code||''),sel=isSel('p',p.id),hov=S.hp&&S.hp.id===p.id;
+    if(sel||hov){ctx.beginPath();ctx.arc(s.x,s.y,11,0,7);ctx.strokeStyle=hov&&S.tool==='erase'?'#ff453a':(S.tool==='line'?'#30d158':'#ffd60a');ctx.lineWidth=2.2;ctx.stroke()}
+    ctx.fillStyle=sel?'#fff':(isCtr?'#ff375f':l.color);ctx.beginPath();ctx.arc(s.x,s.y,isCtr?5.5:4.2,0,7);ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=1.2;ctx.stroke();
+    if(labels){ctx.font='600 11px -apple-system,sans-serif';ctx.fillStyle=isCtr?'#ff9eb5':'#fff';ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=2.5;
       const t=p.name+(p.code?' ('+p.code+')':'');ctx.strokeText(t,s.x+7,s.y-4);ctx.fillText(t,s.x+7,s.y-4);
-      if(p.z!==0){ctx.font='10px monospace';ctx.fillStyle='#94a3b8';const z='Z:'+p.z.toFixed(2);ctx.strokeText(z,s.x+7,s.y+8);ctx.fillText(z,s.x+7,s.y+8)}
-    }
+      if(p.z!==0){ctx.font='10px monospace';ctx.fillStyle='#d1d1d6';const z='Z:'+p.z.toFixed(2);ctx.strokeText(z,s.x+7,s.y+8);ctx.fillText(z,s.x+7,s.y+8)}}
   })
 }
 
 /* ---------- Selección y ventana ---------- */
 S._s=new Set();
 Object.defineProperty(S,'sel',{configurable:true,get(){if(S._s.size!==1)return null;const k=[...S._s][0];return{t:k[0],id:k.slice(2)}},set(v){S._s=new Set(v?[v.t+':'+v.id]:[])}});
-function segHitsRect(A,B,x0,y0,x1,y1){
-  const a=w2s(A.x,A.y),b=w2s(B.x,B.y),inn=q=>q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1;
-  if(inn(a)||inn(b))return true;
-  const cr=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),si=(p,q,r,t)=>cr(p,q,r)*cr(p,q,t)<0&&cr(r,t,p)*cr(r,t,q)<0;
-  const C=[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}];
-  return C.some((c,i)=>si(a,b,c,C[(i+1)%4]))
-}
+function segHitsRect(A,B,x0,y0,x1,y1){const a=w2s(A.x,A.y),b=w2s(B.x,B.y),inn=q=>q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1;if(inn(a)||inn(b))return true;const cr=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),si=(p,q,r,t)=>cr(p,q,r)*cr(p,q,t)<0&&cr(r,t,p)*cr(r,t,q)<0;const C=[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}];return C.some((c,i)=>si(a,b,c,C[(i+1)%4]))}
 function finishWin(){
-  const w=S.win;S.win=null;const dx=w.x-w.sx,dy=w.y-w.sy;
-  if(Math.abs(dx)<4&&Math.abs(dy)<4){if(!w.add)S.sel=null;updateUI();render();return}
-  const cross=dx<0,x0=Math.min(w.sx,w.x),x1=Math.max(w.sx,w.x),y0=Math.min(w.sy,w.y),y1=Math.max(w.sy,w.y);
-  const inR=q=>{const t=w2s(q.x,q.y);return t.x>=x0&&t.x<=x1&&t.y>=y0&&t.y<=y1};
-  const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id)),out=new Set(w.add?S._s:[]);
+  const w=S.win;S.win=null;const dx=w.x-w.sx,dy=w.y-w.sy;if(Math.abs(dx)<4&&Math.abs(dy)<4){if(!w.add)S.sel=null;updateUI();render();return}
+  const cross=dx<0,x0=Math.min(w.sx,w.x),x1=Math.max(w.sx,w.x),y0=Math.min(w.sy,w.y),y1=Math.max(w.sy,w.y),inR=q=>{const t=w2s(q.x,q.y);return t.x>=x0&&t.x<=x1&&t.y>=y0&&t.y<=y1},vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id)),out=new Set(w.add?S._s:[]);
   S.points.forEach(q=>{if(vis.has(q.layerId)&&inR(q))out.add('p:'+q.id)});
   S.lines.forEach(l=>{if(!vis.has(l.layerId))return;const a=pt(l.p1),b=pt(l.p2);if(!a||!b)return;if(cross?segHitsRect(a,b,x0,y0,x1,y1):(inR(a)&&inR(b)))out.add('l:'+l.id)});
-  S.polylines.forEach(pl=>{if(!vis.has(pl.layerId))return;const P=pl.ids.map(pt).filter(Boolean);if(P.length<2)return;
-    if(cross?P.some((q,i)=>i<P.length-1&&segHitsRect(q,P[i+1],x0,y0,x1,y1)):P.every(inR))out.add('k:'+pl.id)});
-  S.polys.forEach(g=>{if(!vis.has(g.layerId))return;const P=g.ids.map(pt).filter(Boolean);if(P.length<3)return;
-    if(cross?P.some((q,i)=>segHitsRect(q,P[(i+1)%P.length],x0,y0,x1,y1)):P.every(inR))out.add('g:'+g.id)});
-  S._s=out;
-  if(S.tool==='erase'){delSel();return}
-  updateUI();render()
+  S.polylines.forEach(pl=>{if(!vis.has(pl.layerId))return;const P=pl.ids.map(pt).filter(Boolean);if(P.length<2)return;if(cross?P.some((q,i)=>i<P.length-1&&segHitsRect(q,P[i+1],x0,y0,x1,y1)):P.every(inR))out.add('k:'+pl.id)});
+  S.polys.forEach(g=>{if(!vis.has(g.layerId))return;const P=g.ids.map(pt).filter(Boolean);if(P.length<3)return;if(cross?P.some((q,i)=>segHitsRect(q,P[(i+1)%P.length],x0,y0,x1,y1)):P.every(inR))out.add('g:'+g.id)});
+  S._s=out;if(S.tool==='erase'){delSel();return}updateUI();render()
 }
 function drawOverlay(){
-  drawStation();
-  const w=S.win;
-  if(w){const x=Math.min(w.sx,w.x),y=Math.min(w.sy,w.y),bw=Math.abs(w.x-w.sx),bh=Math.abs(w.y-w.sy),cross=w.x<w.sx;
-    ctx.save();ctx.fillStyle=cross?'rgba(34,197,94,.18)':'rgba(56,130,246,.2)';ctx.strokeStyle=cross?'#22c55e':'#3b82f6';ctx.lineWidth=1;if(cross)ctx.setLineDash([6,4]);
-    ctx.fillRect(x,y,bw,bh);ctx.strokeRect(x,y,bw,bh);ctx.restore()}
+  drawStation();const w=S.win;
+  if(w){const x=Math.min(w.sx,w.x),y=Math.min(w.sy,w.y),bw=Math.abs(w.x-w.sx),bh=Math.abs(w.y-w.sy),cross=w.x<w.sx;ctx.save();ctx.fillStyle=cross?'rgba(48,209,88,.18)':'rgba(10,132,255,.2)';ctx.strokeStyle=cross?'#30d158':'#0a84ff';ctx.lineWidth=1;if(cross)ctx.setLineDash([6,4]);ctx.fillRect(x,y,bw,bh);ctx.strokeRect(x,y,bw,bh);ctx.restore()}
   if(window.TOUCH||!S.msc)return;
-  if(S.hp&&S.tool!=='select'&&S.tool!=='erase'){const t=w2s(S.hp.x,S.hp.y);ctx.save();ctx.strokeStyle='#22ff66';ctx.lineWidth=2;ctx.strokeRect(t.x-6,t.y-6,12,12);ctx.restore()}
+  if(S.hp&&S.tool!=='select'&&S.tool!=='erase'){const t=w2s(S.hp.x,S.hp.y);ctx.save();ctx.strokeStyle='#30d158';ctx.lineWidth=2;ctx.strokeRect(t.x-7,t.y-7,14,14);ctx.restore()}
   const{x,y}=S.msc,L=$('xh').checked?Math.max(W,H):22;
-  ctx.save();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(x-L,y);ctx.lineTo(x+L,y);ctx.moveTo(x,y-L);ctx.lineTo(x,y+L);ctx.stroke();
-  if(S.tool==='select'||S.tool==='erase')ctx.strokeRect(x-SENS,y-SENS,SENS*2,SENS*2);
-  ctx.restore()
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-L,y);ctx.lineTo(x+L,y);ctx.moveTo(x,y-L);ctx.lineTo(x,y+L);ctx.stroke();if(S.tool==='select'||S.tool==='erase'||S.tool==='line')ctx.strokeRect(x-SENS,y-SENS,SENS*2,SENS*2);ctx.restore()
 }
 cv.addEventListener('mouseleave',()=>{S.msc=null;render()});
-function setSens(v){SENS=Math.max(8,+v);try{localStorage.setItem('topocad_sens',SENS)}catch(e){}render()}
+function setSens(v){SENS=Math.max(10,+v);try{localStorage.setItem('topocad_sens',SENS)}catch(e){}render()}
 
-/* ---------- Estación total: radiación (azimut + distancia) ---------- */
+/* ---------- Estación total ---------- */
 S.stn=null;S.prev=null;S.lastShot=null;
 const CODES=['ESQ','CERCA','POSTE','ARBOL','CAMINO','MOJON','CASA'];
-function parseAng(t,gm){
-  t=String(t).trim().replace(/,/g,'.');if(!t)return NaN;
-  if(/[°º'"\s]/.test(t)){const m=t.replace(/[°º'"]/g,' ').trim().split(/\s+/).map(Number);if(m.some(isNaN))return NaN;return Math.abs(m[0])+(m[1]||0)/60+(m[2]||0)/3600}
-  const v=parseFloat(t);if(isNaN(v))return NaN;
-  if(gm){const g=Math.trunc(Math.abs(v)),f=Math.round((Math.abs(v)-g)*1e4),mm=Math.floor(f/100),ss=f%100;if(mm>=60||ss>=60)return NaN;return g+mm/60+ss/3600}
-  return v
-}
+function parseAng(t,gm){t=String(t).trim().replace(/,/g,'.');if(!t)return NaN;if(/[°º'"\s]/.test(t)){const m=t.replace(/[°º'"]/g,' ').trim().split(/\s+/).map(Number);if(m.some(isNaN))return NaN;return Math.abs(m[0])+(m[1]||0)/60+(m[2]||0)/3600}const v=parseFloat(t);if(isNaN(v))return NaN;if(gm){const g=Math.trunc(Math.abs(v)),f=Math.round((Math.abs(v)-g)*1e4),mm=Math.floor(f/100),ss=f%100;if(mm>=60||ss>=60)return NaN;return g+mm/60+ss/3600}return v}
 function nextName(pre){let m=0;S.points.forEach(q=>{if(String(q.name).startsWith(pre)){const t=q.name.slice(pre.length);if(/^\d+$/.test(t))m=Math.max(m,+t)}});return pre+(m+1)}
 function calcShot(){
   const st=S.stn;if(!st||!pt(st.id))return{err:'Primero fija la estación.'};
-  const gm=$('gm').checked,a0=parseAng($('ra').value,gm),d=parseFloat($('rd').value),zs=$('rz').value.trim(),zt=zs===''?null:parseAng(zs,gm);
-  const hp=parseFloat($('rhp').value)||0,hi=parseFloat($('shi').value)||0,off=parseFloat($('ro').value)||0;
-  if(isNaN(a0))return{err:'Azimut no válido.'};
-  if(isNaN(d)||d<=0)return{err:'Distancia no válida.'};
-  if(zt!==null&&isNaN(zt))return{err:'Ángulo cenital no válido.'};
-  const az=(((a0+off)%360)+360)%360,r=az*Math.PI/180;let hd=d,z=0;
-  if(zt!==null){const zr=zt*Math.PI/180;hd=d*Math.sin(zr);z=st.z+hi+d*Math.cos(zr)-hp}
-  const sp=pt(st.id);
-  return{az,hd,x:sp.x+hd*Math.sin(r),y:sp.y+hd*Math.cos(r),z}
+  const gm=$('gm').checked,a0=parseAng($('ra').value,gm),d=parseFloat($('rd').value),zs=$('rz').value.trim(),zt=zs===''?null:parseAng(zs,gm),hp=parseFloat($('rhp').value)||0,hi=parseFloat($('shi').value)||0,off=parseFloat($('ro').value)||0;
+  if(isNaN(a0))return{err:'Azimut no válido.'};if(isNaN(d)||d<=0)return{err:'Distancia no válida.'};if(zt!==null&&isNaN(zt))return{err:'Ángulo cenital no válido.'};
+  const az=(((a0+off)%360)+360)%360,r=az*Math.PI/180;let hd=d,z=0;if(zt!==null){const zr=zt*Math.PI/180;hd=d*Math.sin(zr);z=st.z+hi+d*Math.cos(zr)-hp}
+  const sp=pt(st.id);return{az,hd,x:sp.x+hd*Math.sin(r),y:sp.y+hd*Math.cos(r),z}
 }
 function previewShot(){const c=calcShot();S.prev=c.err?null:{x:c.x,y:c.y};render()}
 function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
 function openStation(){switchTab('est');document.querySelector('aside').classList.add('open');wake()}
-function fixStation(){
-  const e=parseFloat($('se').value),n=parseFloat($('sno').value),z=parseFloat($('sz').value)||0,hi=parseFloat($('shi').value)||0,name=$('sn').value.trim()||'E1';
-  if(isNaN(e)||isNaN(n)){alert('Escribe el Este y el Norte de la estación.');return}
-  snapshot();const lid=createLayer('Radiación_'+name),q=addPoint(e,n,z,'ESTACION',name,lid);
-  S.stn={id:q.id,x:e,y:n,z,hi,name};S.prev=null;S.lastShot=null;S.cam.x=e;S.cam.y=n;if(S.points.length<=1)S.cam.z=2;
-  commit();wake();$('ra').focus()
-}
-function stationFromSel(){
-  const s=S.sel;if(!s||s.t!=='p'){alert('Primero selecciona un punto con Seleccionar.');return}
-  const q=pt(s.id);snapshot();
-  S.stn={id:q.id,x:q.x,y:q.y,z:q.z,hi:parseFloat($('shi').value)||0,name:q.name};S.prev=null;S.lastShot=null;
-  $('sn').value=q.name;$('se').value=q.x;$('sno').value=q.y;$('sz').value=q.z;S.active=q.layerId;commit();wake();$('ra').focus()
-}
+function fixStation(){const e=parseFloat($('se').value),n=parseFloat($('sno').value),z=parseFloat($('sz').value)||0,hi=parseFloat($('shi').value)||0,name=$('sn').value.trim()||'E1';if(isNaN(e)||isNaN(n)){alert('Escribe Este y Norte.');return}snapshot();const lid=createLayer('Radiación_'+name),q=addPoint(e,n,z,'ESTACION',name,lid);S.stn={id:q.id,x:e,y:n,z,hi,name};S.prev=null;S.lastShot=null;S.cam.x=e;S.cam.y=n;if(S.points.length<=1)S.cam.z=2;commit();wake();$('ra').focus()}
+function stationFromSel(){const s=S.sel;if(!s||s.t!=='p'){alert('Selecciona un punto.');return}const q=pt(s.id);snapshot();S.stn={id:q.id,x:q.x,y:q.y,z:q.z,hi:parseFloat($('shi').value)||0,name:q.name};S.prev=null;S.lastShot=null;$('sn').value=q.name;$('se').value=q.x;$('sno').value=q.y;$('sz').value=q.z;S.active=q.layerId;commit();wake();$('ra').focus()}
 function addShot(){
-  const st=S.stn,sp=st&&pt(st.id);if(!sp){alert('Primero fija la estación.');return}
-  const c=calcShot();if(c.err){$('rmsg').textContent='⚠ '+c.err;return}
-  const v=$('rn').value.trim(),name=!v?nextName('P'):(/\d$/.test(v)?v:nextName(v));
-  snapshot();
-  const q=addPoint(c.x,c.y,c.z,$('rc').value.trim(),name,sp.layerId);q.az=c.az;q.hd=c.hd;q.stn=st.name;
+  const st=S.stn,sp=st&&pt(st.id);if(!sp){alert('Primero fija la estación.');return}const c=calcShot();if(c.err){$('rmsg').textContent='⚠ '+c.err;return}
+  const v=$('rn').value.trim(),name=!v?nextName('P'):(/\d$/.test(v)?v:nextName(v));snapshot();const q=addPoint(c.x,c.y,c.z,$('rc').value.trim(),name,sp.layerId);q.az=c.az;q.hd=c.hd;q.stn=st.name;
   if($('rad').checked)S.lines.push({id:uid('ln_'),layerId:sp.layerId,p1:sp.id,p2:q.id});
   if($('joinc').checked&&S.lastShot&&pt(S.lastShot))S.lines.push({id:uid('ln_'),layerId:sp.layerId,p1:S.lastShot,p2:q.id});
-  S.lastShot=q.id;S.prev=null;
-  ['ra','rd','rz','rn'].forEach(i=>$(i).value='');
-  $('rmsg').textContent=`✔ ${q.name}: E ${q.x.toFixed(3)} · N ${q.y.toFixed(3)}`+(c.z?` · Z ${c.z.toFixed(3)}`:'');
-  const t=w2s(q.x,q.y);if(t.x<30||t.x>W-30||t.y<30||t.y>H-30)zoomExt();
-  commit();$('ra').focus()
+  S.lastShot=q.id;S.prev=null;['ra','rd','rz','rn'].forEach(i=>$(i).value='');$('rmsg').textContent=`✔ ${q.name}: E ${q.x.toFixed(3)} · N ${q.y.toFixed(3)}`;
+  const t=w2s(q.x,q.y);if(t.x<30||t.x>W-30||t.y<30||t.y>H-30)zoomExt();commit();$('ra').focus()
 }
-function closeLayerPoly(){
-  const sp=S.stn&&pt(S.stn.id),lid=sp?sp.layerId:S.active;if(!lid){alert('Aún no hay puntos radiados.');return}
-  snapshot();S.polys=S.polys.filter(g=>g.layerId!==lid);
-  autoPoly(lid,(S.layers.find(l=>l.id===lid)||{}).name||'Levantamiento');
-  if(!autoRes.length){undoStack.pop();alert('Se necesitan al menos 3 puntos radiados.');return}
-  commit();showAutoRes()
-}
-function exportLibreta(){
-  const R=S.points.filter(q=>q.az!==undefined);if(!R.length){alert('Aún no hay puntos radiados.');return}
-  download('libreta_radiacion.csv',['Estacion,Punto,Azimut_dec,Azimut_GMS,Dist_H,Este,Norte,Cota,Codigo',...R.map(q=>[q.stn||'',q.name,q.az.toFixed(5),'"'+dms(q.az).replace(/"/g,'""')+'"',q.hd.toFixed(3),q.x.toFixed(3),q.y.toFixed(3),q.z.toFixed(3),q.code].join(','))].join('\r\n'),'text/csv')
-}
+function closeLayerPoly(){const sp=S.stn&&pt(S.stn.id),lid=sp?sp.layerId:S.active;if(!lid)return;snapshot();S.polys=S.polys.filter(g=>g.layerId!==lid);autoPoly(lid,(S.layers.find(l=>l.id===lid)||{}).name||'Levantamiento');if(!autoRes.length){undoStack.pop();alert('Se necesitan al menos 3 puntos.');return}commit();showAutoRes()}
+function exportLibreta(){const R=S.points.filter(q=>q.az!==undefined);if(!R.length){alert('No hay puntos radiados.');return}download('libreta_radiacion.csv',['Estacion,Punto,Azimut_dec,Azimut_GMS,Dist_H,Este,Norte,Cota,Codigo',...R.map(q=>[q.stn||'',q.name,q.az.toFixed(5),'"'+dms(q.az).replace(/"/g,'""')+'"',q.hd.toFixed(3),q.x.toFixed(3),q.y.toFixed(3),q.z.toFixed(3),q.code].join(','))].join('\r\n'),'text/csv')}
 function setCode(c){$('rc').value=$('rc').value===c?'':c}
-function stnUI(){
-  const el=$('stn-info');if(!el)return;const st=S.stn,sp=st&&pt(st.id);
-  el.innerHTML=sp?`📡 <b>${esc(st.name)}</b> · E ${sp.x.toFixed(3)} · N ${sp.y.toFixed(3)}`:'Sin estación fijada.';
-  const L=S.points.filter(q=>q.az!==undefined&&(!sp||q.layerId===sp.layerId)).slice(-6).reverse();
-  $('shots').innerHTML=L.map(q=>`<tr class="r" onclick="goPoint('${q.id}')"><td>${esc(q.name)}</td><td>${dms(q.az)}</td><td>${q.hd.toFixed(3)}</td></tr>`).join('');
-  const ch=$('chips');if(ch&&!ch.children.length)ch.innerHTML=CODES.map(c=>`<button class="chip" onclick="setCode('${c}')">${c}</button>`).join('')
-}
-function drawStation(){
-  const st=S.stn,sp=st&&pt(st.id);if(!sp)return;const a=w2s(sp.x,sp.y);
-  if(S.prev){const b=w2s(S.prev.x,S.prev.y);ctx.save();ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(b.x,b.y,6,0,7);ctx.stroke();ctx.restore()}
-  ctx.save();ctx.fillStyle='#22c55e';ctx.strokeStyle='#04210f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.x,a.y-10);ctx.lineTo(a.x+9,a.y+7);ctx.lineTo(a.x-9,a.y+7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()
-}
+function stnUI(){const el=$('stn-info');if(!el)return;const st=S.stn,sp=st&&pt(st.id);el.innerHTML=sp?`📡 <b>${esc(st.name)}</b> · E ${sp.x.toFixed(3)} · N ${sp.y.toFixed(3)}`:'Sin estación fijada.';const L=S.points.filter(q=>q.az!==undefined&&(!sp||q.layerId===sp.layerId)).slice(-6).reverse();$('shots').innerHTML=L.map(q=>`<tr class="r" onclick="goPoint('${q.id}')"><td>${esc(q.name)}</td><td>${dms(q.az)}</td><td>${q.hd.toFixed(3)}</td></tr>`).join('');const ch=$('chips');if(ch&&!ch.children.length)ch.innerHTML=CODES.map(c=>`<button class="chip" onclick="setCode('${c}')">${c}</button>`).join('')}
+function drawStation(){const st=S.stn,sp=st&&pt(st.id);if(!sp)return;const a=w2s(sp.x,sp.y);if(S.prev){const b=w2s(S.prev.x,S.prev.y);ctx.save();ctx.strokeStyle='#ffd60a';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(b.x,b.y,6,0,7);ctx.stroke();ctx.restore()}ctx.save();ctx.fillStyle='#30d158';ctx.strokeStyle='#041a0a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.x,a.y-10);ctx.lineTo(a.x+9,a.y+7);ctx.lineTo(a.x-9,a.y+7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 
 /* ---------- Herramientas ---------- */
-const HINTS={
-  select:'Toca un elemento para medir/editar · arrastra en vacío: ventana · 2 dedos: zoom',
-  point:'Toca el plano para insertar un punto',
-  line:'Toca puntos o el plano para trazar polilínea · pulsa Terminar polilínea para medir',
-  polygon:'Marca vértices; toca el primero o Cerrar polígono para calcular área',
-  measure:'Toca dos puntos para medir distancia, desnivel, pendiente y azimut',
-  erase:'Toca un elemento o arrastra una ventana para borrar'
-};
-function setTool(t){
-  if(t==='erase'&&S._s.size){delSel();t='select'}
-  if(S.tool==='line'&&t!=='line'&&S.draw.length>=2){finishLine()}
-  S.tool=t;S.draw=[];
-  document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
-  $('hint').textContent=HINTS[t];render()
-}
-function nearPoint(sx,sy,max=window.TOUCH?Math.max(24,SENS):SENS){
-  const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;
-  S.points.forEach(p=>{if(!vis.has(p.layerId))return;const s=w2s(p.x,p.y),d=Math.hypot(s.x-sx,s.y-sy);if(d<bd){bd=d;best=p}});return best
-}
-function segDistPx(sx,sy,a,b){
-  const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
-  let t=l2?((sx-a.x)*dx+(sy-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));
-  return Math.hypot(sx-(a.x+t*dx),sy-(a.y+t*dy))
-}
-function nearLine(sx,sy,max=window.TOUCH?Math.max(16,SENS):Math.max(6,SENS*.8)){
-  const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;
-  S.lines.forEach(ln=>{if(!vis.has(ln.layerId))return;const p=pt(ln.p1),q=pt(ln.p2);if(!p||!q)return;
-    const d=segDistPx(sx,sy,w2s(p.x,p.y),w2s(q.x,q.y));if(d<bd){bd=d;best=ln}});return best
-}
-function nearPolyline(sx,sy,max=window.TOUCH?Math.max(18,SENS):Math.max(7,SENS*.85)){
-  const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;
-  S.polylines.forEach(pl=>{if(!vis.has(pl.layerId))return;const P=pl.ids.map(pt).filter(Boolean);if(P.length<2)return;
-    for(let i=0;i<P.length-1;i++){
-      const d=segDistPx(sx,sy,w2s(P[i].x,P[i].y),w2s(P[i+1].x,P[i+1].y));
-      if(d<bd){bd=d;best=pl}
-    }
-  });return best
-}
-function nearPoly(sx,sy){
-  const w=s2w(sx,sy),vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));
-  for(let i=S.polys.length-1;i>=0;i--){const g=S.polys[i];if(!vis.has(g.layerId))continue;const P=g.ids.map(pt).filter(Boolean);if(P.length>2&&inPoly(P,w.x,w.y))return g}return null
-}
+const HINTS={select:'Toca un elemento para medir/editar · arrastra en vacío: ventana',point:'Toca el plano para insertar un punto',line:'Toca puntos existentes en orden · toca INICIO para cerrar',polygon:'Marca vértices; toca el primero para calcular área',measure:'Toca dos puntos para medir distancia, desnivel y azimut',erase:'Toca o arrastra para borrar'};
+function cancelDraw(){S.draw=[];S.notice='';updateUI();render()}
+function setTool(t){if(t==='erase'&&S._s.size){delSel();t='select'}S.tool=t;if(t!=='line')S.draw=[];document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));$('hint').textContent=HINTS[t];updateUI();render()}
+function nearPoint(sx,sy,max=window.TOUCH?Math.max(26,SENS+8):Math.max(14,SENS)){const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;S.points.forEach(p=>{if(!vis.has(p.layerId))return;const s=w2s(p.x,p.y),d=Math.hypot(s.x-sx,s.y-sy);if(d<bd){bd=d;best=p}});return best}
+function segDistPx(sx,sy,a,b){const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;let t=l2?((sx-a.x)*dx+(sy-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));return Math.hypot(sx-(a.x+t*dx),sy-(a.y+t*dy))}
+function nearLine(sx,sy,max=window.TOUCH?Math.max(16,SENS):Math.max(6,SENS*.8)){const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;S.lines.forEach(ln=>{if(!vis.has(ln.layerId))return;const p=pt(ln.p1),q=pt(ln.p2);if(!p||!q)return;const d=segDistPx(sx,sy,w2s(p.x,p.y),w2s(q.x,q.y));if(d<bd){bd=d;best=ln}});return best}
+function nearPolyline(sx,sy,max=window.TOUCH?Math.max(18,SENS):Math.max(7,SENS*.85)){const vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));let best=null,bd=max;S.polylines.forEach(pl=>{if(!vis.has(pl.layerId))return;const P=pl.ids.map(pt).filter(Boolean);if(P.length<2)return;for(let i=0;i<P.length-1;i++){const d=segDistPx(sx,sy,w2s(P[i].x,P[i].y),w2s(P[i+1].x,P[i+1].y));if(d<bd){bd=d;best=pl}}if(pl.closed&&P.length>=3){const d=segDistPx(sx,sy,w2s(P[P.length-1].x,P[P.length-1].y),w2s(P[0].x,P[0].y));if(d<bd){bd=d;best=pl}}});return best}
+function nearPoly(sx,sy){const w=s2w(sx,sy),vis=new Set(S.layers.filter(l=>l.visible).map(l=>l.id));for(let i=S.polys.length-1;i>=0;i--){const g=S.polys[i];if(!vis.has(g.layerId))continue;const P=g.ids.map(pt).filter(Boolean);if(P.length>2&&inPoly(P,w.x,w.y))return g}return null}
 function pointOrNew(sx,sy){const w=s2w(sx,sy),h=nearPoint(sx,sy);return h||addPoint(w.x,w.y)}
-function undoDrawPt(){if(S.draw.length>1){S.draw.pop();render()}}
-function finishLine(){
-  if(S.draw.length>=2){
-    snapshot();
-    const pl={id:uid('pl_'),layerId:activeLayer(),ids:S.draw.map(p=>p.id)};
-    S.polylines.push(pl);S.sel={t:'k',id:pl.id};S.draw=[];
-    polylineResult(pl);commit()
-  }else{S.draw=[];render()}
-}
-function closePoly(){
-  if(S.draw.length>=3){
-    snapshot();
-    const g={id:uid('pg_'),layerId:activeLayer(),ids:S.draw.map(p=>p.id)};
-    S.polys.push(g);S.sel={t:'g',id:g.id};polyResult(g);S.draw=[];commit()
-  }
-}
+function undoDrawPt(){if(S.draw.length>1){S.draw.pop();updateUI();render()}}
+function finishLine(){if(S.draw.length>=2){const name=askName('Nombre para la polilínea:','PL_'+(S.polylines.length+1));snapshot();const pl={id:uid('pl_'),layerId:S.draw[0].layerId||activeLayer(),name,ids:S.draw.map(p=>p.id),closed:false};S.polylines.push(pl);S.sel={t:'k',id:pl.id};S.draw=[];setTool('select');polylineResult(pl);commit()}else{S.draw=[];updateUI();render()}}
+function closePoly(){if(S.draw.length>=3){const name=askName('Nombre para el polígono:','PG_'+(S.polys.length+1));snapshot();const g={id:uid('pg_'),layerId:S.draw[0].layerId||activeLayer(),name,ids:S.draw.map(p=>p.id)};S.polys.push(g);S.sel={t:'g',id:g.id};polyResult(g);S.draw=[];commit()}}
 
 const onMove=e=>{
   const sx=e.offsetX,sy=e.offsetY,w=s2w(sx,sy);S.mouse=w;S.msc={x:sx,y:sy};if(S.win){S.win.x=sx;S.win.y=sy}
   if(S.pan){S.cam.x=S.pan.cx-(sx-S.pan.sx)/S.cam.z;S.cam.y=S.pan.cy+(sy-S.pan.sy)/S.cam.z;if(Math.abs(sx-S.pan.sx)+Math.abs(sy-S.pan.sy)>3)S.pan.moved=true;render()}
   else if(S.drag){const p=pt(S.drag);if(p){p.x=w.x;p.y=w.y;S.drag_moved=true;render()}}
-  else{
-    const useSnap=$('snap').checked||S.tool==='select'||S.tool==='erase';
-    S.hp=useSnap?nearPoint(sx,sy):null;
-    S.hpl=(!S.hp&&(S.tool==='select'||S.tool==='erase'))?nearPolyline(sx,sy):null;
-    S.hl=(!S.hp&&!S.hpl&&(S.tool==='select'||S.tool==='erase'))?nearLine(sx,sy):null;
-    S.hg=(!S.hp&&!S.hpl&&!S.hl&&(S.tool==='select'||S.tool==='erase'))?nearPoly(sx,sy):null;
-    render()
-  }
+  else{const useSnap=$('snap').checked||S.tool==='select'||S.tool==='erase'||S.tool==='line';S.hp=useSnap?nearPoint(sx,sy):null;S.hpl=(!S.hp&&(S.tool==='select'||S.tool==='erase'))?nearPolyline(sx,sy):null;S.hl=(!S.hp&&!S.hpl&&(S.tool==='select'||S.tool==='erase'))?nearLine(sx,sy):null;S.hg=(!S.hp&&!S.hpl&&!S.hl&&(S.tool==='select'||S.tool==='erase'))?nearPoly(sx,sy):null;render()}
   const t=S.hp||w,ll=utmToLL(t.x,t.y);
-  $('cd').textContent=`Este: ${t.x.toFixed(3)} | Norte: ${t.y.toFixed(3)}${S.hp?' | Z: '+S.hp.z.toFixed(3):''} | Lat/Lon: ${ll.lat.toFixed(6)}, ${ll.lon.toFixed(6)}`
+  $('cd').textContent=`Este: ${t.x.toFixed(3)} | Norte: ${t.y.toFixed(3)}${S.hp?' | Z: '+S.hp.z.toFixed(3):''} | WGS84: ${ll.lat.toFixed(6)}, ${ll.lon.toFixed(6)}`
 };cv.addEventListener('mousemove',onMove);
 
 const onDown=e=>{
-  const sx=e.offsetX,sy=e.offsetY;
-  if(e.button===1||e.button===2||S.space){S.pan={sx,sy,cx:S.cam.x,cy:S.cam.y};e.preventDefault();return}
-  if(e.button!==0)return;
+  const sx=e.offsetX,sy=e.offsetY;if(e.button===1||e.button===2||S.space){S.pan={sx,sy,cx:S.cam.x,cy:S.cam.y};e.preventDefault();return}if(e.button!==0)return;
   const T=S.tool;
   if(T==='select'){
     const p=nearPoint(sx,sy),pl=!p&&nearPolyline(sx,sy),l=!p&&!pl&&nearLine(sx,sy),g=!p&&!pl&&!l&&nearPoly(sx,sy),add=e.shiftKey;
-    if(p||pl||l||g){
-      const t=p?'p':pl?'k':l?'l':'g',o=p||pl||l||g,k=t+':'+o.id;
-      if(add){S._s.has(k)?S._s.delete(k):S._s.add(k)}else if(!S._s.has(k)||S._s.size===1){S.sel={t,id:o.id}}
-      if(p&&!add&&S._s.size===1){S.drag=p.id;S.drag_moved=false;snapshot()}
-      updateUI();
-      if(S._s.size===1){
-        if(t==='k')polylineResult(o);
-        else if(t==='g')polyResult(o);
-        switchTab('insp')
-      }
-    }else if(tch){S.pan={sx,sy,cx:S.cam.x,cy:S.cam.y,deselect:true}}
-    else S.win={sx,sy,x:sx,y:sy,add}
+    if(p||pl||l||g){const t=p?'p':pl?'k':l?'l':'g',o=p||pl||l||g,k=t+':'+o.id;if(add){S._s.has(k)?S._s.delete(k):S._s.add(k)}else if(!S._s.has(k)||S._s.size===1){S.sel={t,id:o.id}}if(p&&!add&&S._s.size===1){S.drag=p.id;S.drag_moved=false;snapshot()}updateUI();if(S._s.size===1){if(t==='k')polylineResult(o);else if(t==='g')polyResult(o);switchTab('insp')}}
+    else if(tch){S.pan={sx,sy,cx:S.cam.x,cy:S.cam.y,deselect:true}}else S.win={sx,sy,x:sx,y:sy,add};
     render()
   }else if(T==='point'){snapshot();const w=s2w(sx,sy),p=addPoint(w.x,w.y);S.sel={t:'p',id:p.id};commit()}
-  else if(T==='line'){
-    snapshot();const p=pointOrNew(sx,sy);
-    if(!S.draw.some(x=>x.id===p.id))S.draw.push(p);
-    commit()
-  }else if(T==='polygon'){
-    const h=nearPoint(sx,sy);
-    if(h&&S.draw.length>=3&&h.id===S.draw[0].id){closePoly()}
-    else{snapshot();const p=pointOrNew(sx,sy);if(!S.draw.some(x=>x.id===p.id))S.draw.push(p);commit()}
-  }else if(T==='measure'){
-    const h=nearPoint(sx,sy);
-    if(!h){$('rmsg')&&($('rmsg').textContent='⚠ Toca un punto existente para medir');showResult('Medición',['Aviso','Toca un punto existente (acércate o usa imán)']);return}
-    if(S.draw.length===0){S.draw=[h]}
-    else if(S.draw[0].id!==h.id){measureResult(S.draw[0],h);S.draw=[]}
-    render()
-  }else if(T==='erase'){
-    const p=nearPoint(sx,sy),pl=!p&&nearPolyline(sx,sy),l=!p&&!pl&&nearLine(sx,sy),g=!p&&!pl&&!l&&nearPoly(sx,sy);
-    if(p||pl||l||g){
-      snapshot();
-      if(p)delPoint(p.id);
-      else if(pl)S.polylines=S.polylines.filter(x=>x.id!==pl.id);
-      else if(l)S.lines=S.lines.filter(x=>x.id!==l.id);
-      else S.polys=S.polys.filter(x=>x.id!==g.id);
-      S.sel=null;S.hp=S.hpl=S.hl=S.hg=null;commit()
-    }else if(!tch)S.win={sx,sy,x:sx,y:sy,add:false}
-  }
+  else if(T==='line'){const h=nearPoint(sx,sy);if(!h){S.notice='⚠ Toca un punto existente.';updateUI();render();return}if(S.draw.length>=3&&h.id===S.draw[0].id){closePolylineDraftToPoly(false);return}if(S.draw.some(x=>x.id===h.id))return;S.draw.push(h);S.notice=`Agregado ${h.name} (${S.draw.length} pts).`;updateUI();render()}
+  else if(T==='polygon'){const h=nearPoint(sx,sy);if(h&&S.draw.length>=3&&h.id===S.draw[0].id)closePoly();else{snapshot();const p=pointOrNew(sx,sy);if(!S.draw.some(x=>x.id===p.id))S.draw.push(p);commit()}}
+  else if(T==='measure'){const h=nearPoint(sx,sy);if(!h)return;if(S.draw.length===0)S.draw=[h];else if(S.draw[0].id!==h.id){measureResult(S.draw[0],h);S.draw=[]}render()}
+  else if(T==='erase'){const p=nearPoint(sx,sy),pl=!p&&nearPolyline(sx,sy),l=!p&&!pl&&nearLine(sx,sy),g=!p&&!pl&&!l&&nearPoly(sx,sy);if(p||pl||l||g){snapshot();if(p)delPoint(p.id);else if(pl)S.polylines=S.polylines.filter(x=>x.id!==pl.id);else if(l)S.lines=S.lines.filter(x=>x.id!==l.id);else S.polys=S.polys.filter(x=>x.id!==g.id);S.sel=null;S.hp=S.hpl=S.hl=S.hg=null;commit()}else if(!tch)S.win={sx,sy,x:sx,y:sy,add:false}}
 };cv.addEventListener('mousedown',onDown);
+const onUp=()=>{if(S.win)finishWin();if(S.drag){const moved=S.drag_moved;S.drag=null;if(moved)commit();else undoStack.pop()}if(S.pan){if(S.pan.deselect&&!S.pan.moved){S.sel=null;updateUI()}S.pan=null;render()}};window.addEventListener('mouseup',onUp);
 
-const onUp=()=>{
-  if(S.win)finishWin();
-  if(S.drag){const moved=S.drag_moved;S.drag=null;if(moved)commit();else undoStack.pop()}
-  if(S.pan){if(S.pan.deselect&&!S.pan.moved){S.sel=null;updateUI()}S.pan=null;render()}
-};window.addEventListener('mouseup',onUp);
-
-/* ---------- Táctil (iPhone / iPad): 1 dedo = tocar/mover, 2 dedos = zoom ---------- */
+/* ---------- Táctil y teclado ---------- */
 let tch=null;
-const tpos=t=>{const r=cv.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}};
-const fk=(x,y)=>({offsetX:x,offsetY:y,button:0,preventDefault(){}});
-cv.addEventListener('touchstart',e=>{
-  e.preventDefault();window.TOUCH=true;
-  if(e.touches.length>=2){
-    if(S.drag){S.drag=null;undoStack.pop()}S.pan=null;
-    const a=tpos(e.touches[0]),b=tpos(e.touches[1]);
-    tch={mode:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:S.cam.z,mw:s2w((a.x+b.x)/2,(a.y+b.y)/2)};return}
-  const p=tpos(e.touches[0]);tch={mode:'one',sx:p.x,sy:p.y,moved:false};
-  if(S.tool==='select'){onMove(fk(p.x,p.y));onDown(fk(p.x,p.y))}
-},{passive:false});
-cv.addEventListener('touchmove',e=>{
-  e.preventDefault();if(!tch)return;
-  if(tch.mode==='pinch'&&e.touches.length===2){
-    const a=tpos(e.touches[0]),b=tpos(e.touches[1]),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
-    S.cam.z=Math.min(500,Math.max(.02,tch.z*Math.hypot(a.x-b.x,a.y-b.y)/tch.d));
-    const w=s2w(cx,cy);S.cam.x+=tch.mw.x-w.x;S.cam.y+=tch.mw.y-w.y;render();return}
-  if(tch.mode==='one'&&e.touches.length===1){
-    const p=tpos(e.touches[0]);
-    if(!tch.moved&&Math.hypot(p.x-tch.sx,p.y-tch.sy)>8){tch.moved=true;if(S.tool!=='select')S.pan={sx:tch.sx,sy:tch.sy,cx:S.cam.x,cy:S.cam.y}}
-    if(tch.moved)onMove(fk(p.x,p.y))
-  }
-},{passive:false});
-cv.addEventListener('touchend',e=>{
-  e.preventDefault();if(!tch)return;
-  if(tch.mode==='pinch'){if(e.touches.length===0)tch=null;return}
-  if(S.tool==='select')onUp();
-  else if(!tch.moved){onMove(fk(tch.sx,tch.sy));onDown(fk(tch.sx,tch.sy))}
-  else{S.pan=null;render()}
-  tch=null
-},{passive:false});
+const tpos=t=>{const r=cv.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}},fk=(x,y)=>({offsetX:x,offsetY:y,button:0,preventDefault(){}});
+cv.addEventListener('touchstart',e=>{e.preventDefault();window.TOUCH=true;if(e.touches.length>=2){if(S.drag){S.drag=null;undoStack.pop()}S.pan=null;const a=tpos(e.touches[0]),b=tpos(e.touches[1]);tch={mode:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:S.cam.z,mw:s2w((a.x+b.x)/2,(a.y+b.y)/2)};return}const p=tpos(e.touches[0]);tch={mode:'one',sx:p.x,sy:p.y,moved:false};if(S.tool==='select'){onMove(fk(p.x,p.y));onDown(fk(p.x,p.y))}},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(!tch)return;if(tch.mode==='pinch'&&e.touches.length===2){const a=tpos(e.touches[0]),b=tpos(e.touches[1]),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;S.cam.z=Math.min(500,Math.max(.005,tch.z*Math.hypot(a.x-b.x,a.y-b.y)/tch.d));const w=s2w(cx,cy);S.cam.x+=tch.mw.x-w.x;S.cam.y+=tch.mw.y-w.y;render();return}if(tch.mode==='one'&&e.touches.length===1){const p=tpos(e.touches[0]);if(!tch.moved&&Math.hypot(p.x-tch.sx,p.y-tch.sy)>8){tch.moved=true;if(S.tool!=='select')S.pan={sx:tch.sx,sy:tch.sy,cx:S.cam.x,cy:S.cam.y}}if(tch.moved)onMove(fk(p.x,p.y))}},{passive:false});
+cv.addEventListener('touchend',e=>{e.preventDefault();if(!tch)return;if(tch.mode==='pinch'){if(e.touches.length===0)tch=null;return}if(S.tool==='select')onUp();else if(!tch.moved){onMove(fk(tch.sx,tch.sy));onDown(fk(tch.sx,tch.sy))}else{S.pan=null;render()}tch=null},{passive:false});
 cv.addEventListener('touchcancel',()=>{if(S.drag){S.drag=null;undoStack.pop()}S.pan=null;tch=null;render()});
-cv.addEventListener('dblclick',()=>{
-  if(S.tool==='polygon'){S.draw.pop();closePoly()}
-  else if(S.tool==='line'){S.draw.pop();finishLine()}
-});
+cv.addEventListener('dblclick',()=>{if(S.tool==='polygon'){S.draw.pop();closePoly()}else if(S.tool==='line'){finishLine()}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('wheel',e=>{
-  e.preventDefault();const b=s2w(e.offsetX,e.offsetY);
-  S.cam.z=Math.min(500,Math.max(.02,S.cam.z*(e.deltaY<0?1.2:1/1.2)));
-  const a=s2w(e.offsetX,e.offsetY);S.cam.x+=b.x-a.x;S.cam.y+=b.y-a.y;render()
-},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const b=s2w(e.offsetX,e.offsetY);S.cam.z=Math.min(500,Math.max(.005,S.cam.z*(e.deltaY<0?1.2:1/1.2)));const a=s2w(e.offsetX,e.offsetY);S.cam.x+=b.x-a.x;S.cam.y+=b.y-a.y;render()},{passive:false});
 window.addEventListener('keydown',e=>{
   if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
-  if(e.code==='Space'){S.space=true;e.preventDefault()}
-  else if(e.key==='Delete'||e.key==='Backspace')delSel();
-  else if(e.key==='Escape'){S.draw=[];S.win=null;S.sel=null;updateUI();render()}
-  else if(e.key==='Enter'&&S.tool==='polygon')closePoly();
-  else if(e.key==='Enter'&&S.tool==='line')finishLine();
+  if(e.code==='Space'){S.space=true;e.preventDefault()}else if(e.key==='Delete'||e.key==='Backspace')delSel();
+  else if(e.key==='Escape'){S.draw=[];S.win=null;S.sel=null;S.notice='';updateUI();render()}
+  else if(e.key==='Enter'&&S.tool==='polygon')closePoly();else if(e.key==='Enter'&&S.tool==='line')finishLine();
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();S._s=new Set([...S.points.map(p=>'p:'+p.id),...S.lines.map(l=>'l:'+l.id),...S.polylines.map(pl=>'k:'+pl.id),...S.polys.map(g=>'g:'+g.id)]);updateUI();render()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space')S.space=false});
 
 /* ---------- Interfaz lateral ---------- */
-function switchTab(n){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===n));document.querySelectorAll('.tc').forEach(t=>t.classList.toggle('active',t.id==='tab-'+n))}
+function switchTab(n){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===n));document.querySelectorAll('.tc').forEach(t=>t.classList.toggle('active',t.id==='tab-'+n));updateUI()}
+function selectPolylineItem(id){const pl=S.polylines.find(x=>x.id===id);if(!pl)return;S.sel={t:'k',id:pl.id};polylineResult(pl);updateUI();render()}
+function selectPolygonItem(id){const g=S.polys.find(x=>x.id===id);if(!g)return;S.sel={t:'g',id:g.id};polyResult(g);updateUI();render()}
+function polylineUI(){
+  if(!$('pl-draft-count'))return;
+  $('pl-draft-count').textContent=S.draw.length+(S.draw.length===1?' punto':' puntos');
+  const seqBox=$('pl-seq-box');
+  if(S.notice){seqBox.className='msg-box'+(S.notice.startsWith('⚠')?' msg-warn':'');seqBox.textContent=S.notice}
+  else if(S.draw.length){seqBox.className='msg-box';seqBox.textContent='Trazo: '+S.draw.map(p=>p.name).join(' → ')}
+  const activePl=getTargetPolyline();
+  $('pl-active-info').innerHTML=activePl?`Activa: <b>${esc(activePl.name||activePl.id)}</b> · ${activePl.closed?'<span class="pill pill-ok">Cerrada</span>':'<span class="pill">Abierta</span>'}`:'Selecciona o crea una polilínea.';
+  $('cpl').textContent=S.polylines.length;
+  $('pll').innerHTML=S.polylines.map((pl,i)=>{const st=lineStats(pl.ids,!!pl.closed),on=S.sel&&S.sel.t==='k'&&S.sel.id===pl.id;return`<div class="li ${on?'on':''}" onclick="selectPolylineItem('${pl.id}')"><div class="n"><span class="dot" style="background:${pl.closed?'var(--ok)':'var(--ac)'}"></span>${esc(pl.name||('PL '+(i+1)))} <span style="color:var(--mut);font-weight:400">(${st.len.toFixed(2)} m)</span></div><div style="display:flex"><button onclick="event.stopPropagation();renamePolyline('${pl.id}')">✏️</button><button onclick="event.stopPropagation();selectPolylineItem('${pl.id}')">📐</button></div></div>`}).join('')||'<div style="font-size:12px;color:var(--mut)">Sin polilíneas.</div>';
+  $('cpg').textContent=S.polys.length;
+  $('pgl').innerHTML=S.polys.map((g,i)=>{const st=polyStats(g.ids),on=S.sel&&S.sel.t==='g'&&S.sel.id===g.id;return`<div class="li ${on?'on':''}" onclick="selectPolygonItem('${g.id}')"><div class="n"><span class="dot" style="background:var(--ok)"></span>${esc(g.name||('PG '+(i+1)))} <span style="color:var(--mut);font-weight:400">(${st.area.toFixed(2)} m²)</span></div><div style="display:flex"><button onclick="event.stopPropagation();renamePolygon('${g.id}')">✏️</button><button onclick="event.stopPropagation();selectPolygonItem('${g.id}');addInteriorCentroidToPolygon()">🎯</button></div></div>`}).join('')||'<div style="font-size:12px;color:var(--mut)">Sin polígonos.</div>'
+}
 function updateUI(){
   $('cl').textContent=S.layers.length;$('cp').textContent=S.points.length;
-  $('ll').innerHTML=S.layers.map(l=>{const n=S.points.filter(p=>p.layerId===l.id).length;
-    return `<div class="li ${l.id===S.active?'on':''}" onclick="S.active='${l.id}';updateUI()"><div class="n"><span class="dot" style="background:${l.color}"></span>${esc(l.name)} <span style="color:var(--mut);font-weight:400">(${n})</span></div>
-    <div style="display:flex"><button title="Renombrar" onclick="event.stopPropagation();renameLayer('${l.id}')">✏️</button><button title="Mostrar/ocultar" onclick="event.stopPropagation();toggleLayer('${l.id}')">${l.visible?'👁️':'🚫'}</button><button class="btn-d" title="Eliminar capa" onclick="event.stopPropagation();delLayer('${l.id}')">✕</button></div></div>`}).join('')||'<div style="font-size:12px;color:var(--mut)">Aún no hay capas. Importa un CSV o inserta un punto.</div>';
-  $('pt').innerHTML=S.points.slice(0,600).map(p=>`<tr class="r" onclick="goPoint('${p.id}')"><td>${esc(p.name)}</td><td>${p.x.toFixed(3)}</td><td>${p.y.toFixed(3)}</td><td>${p.z.toFixed(2)}</td></tr>`).join('')+(S.points.length>600?`<tr><td colspan="4" style="color:var(--mut)">… ${S.points.length-600} puntos más (se incluyen al exportar)</td></tr>`:'');
-  inspector();stnUI()
+  $('ll').innerHTML=S.layers.map(l=>{const n=S.points.filter(p=>p.layerId===l.id).length;return`<div class="li ${l.id===S.active?'on':''}" onclick="S.active='${l.id}';updateUI()"><div class="n"><span class="dot" style="background:${l.color}"></span>${esc(l.name)} <span style="color:var(--mut);font-weight:400">(${n})</span></div><div style="display:flex"><button onclick="event.stopPropagation();renameLayer('${l.id}')">✏️</button><button onclick="event.stopPropagation();toggleLayer('${l.id}')">${l.visible?'👁️':'🚫'}</button><button class="btn-d" onclick="event.stopPropagation();delLayer('${l.id}')">✕</button></div></div>`}).join('')||'<div style="font-size:12px;color:var(--mut)">Aún no hay capas.</div>';
+  $('pt').innerHTML=S.points.slice(0,600).map(p=>`<tr class="r" onclick="goPoint('${p.id}')"><td>${esc(p.name)}</td><td>${p.x.toFixed(3)}</td><td>${p.y.toFixed(3)}</td><td>${p.z.toFixed(2)}</td></tr>`).join('');
+  inspector();stnUI();polylineUI();csvUI()
 }
 function toggleLayer(id){const l=S.layers.find(x=>x.id===id);l.visible=!l.visible;commit()}
 function renameLayer(id){const l=S.layers.find(x=>x.id===id),n=prompt('Nombre de la capa:',l.name);if(n){snapshot();l.name=n;commit()}}
-function delLayer(id){if(!confirm('¿Eliminar la capa y todos sus elementos?'))return;snapshot();
-  S.points.filter(p=>p.layerId===id).forEach(p=>delPoint(p.id));S.lines=S.lines.filter(l=>l.layerId!==id);S.polylines=S.polylines.filter(pl=>pl.layerId!==id);S.polys=S.polys.filter(g=>g.layerId!==id);
-  S.layers=S.layers.filter(l=>l.id!==id);if(S.active===id)S.active=S.layers.length?S.layers[S.layers.length-1].id:null;S.sel=null;commit()}
+function delLayer(id){if(!confirm('¿Eliminar la capa?'))return;snapshot();S.points.filter(p=>p.layerId===id).forEach(p=>delPoint(p.id));S.lines=S.lines.filter(l=>l.layerId!==id);S.polylines=S.polylines.filter(pl=>pl.layerId!==id);S.polys=S.polys.filter(g=>g.layerId!==id);S.layers=S.layers.filter(l=>l.id!==id);if(S.active===id)S.active=S.layers.length?S.layers[S.layers.length-1].id:null;S.sel=null;commit()}
 function goPoint(id){const p=pt(id);if(!p)return;S.sel={t:'p',id};S.cam.x=p.x;S.cam.y=p.y;updateUI();render()}
 function editPt(k,v){const p=S.sel&&pt(S.sel.id);if(!p)return;snapshot();p[k]=(k==='name'||k==='code')?v:(parseFloat(v)||0);commit()}
+function editShapeName(t,id,val){const nm=String(val||'').trim();if(!nm)return;snapshot();if(t==='k'){const pl=S.polylines.find(x=>x.id===id);if(pl)pl.name=nm}else if(t==='g'){const g=S.polys.find(x=>x.id===id);if(g)g.name=nm}commit()}
 function inspector(){
-  const s=S.sel;
-  let obj=s&&(s.t==='p'?pt(s.id):s.t==='k'?S.polylines.find(pl=>pl.id===s.id):s.t==='l'?S.lines.find(l=>l.id===s.id):S.polys.find(g=>g.id===s.id));
+  const s=S.sel;let obj=s&&(s.t==='p'?pt(s.id):s.t==='k'?S.polylines.find(pl=>pl.id===s.id):s.t==='l'?S.lines.find(l=>l.id===s.id):S.polys.find(g=>g.id===s.id));
   if(!window.IE0)window.IE0=$('ie').innerHTML;
-  $('ie').innerHTML=S._s.size>1?S._s.size+' elementos seleccionados. <button class="btn-d" style="margin-top:8px" onclick="delSel()">🗑️ Eliminar selección</button>':window.IE0;
+  $('ie').innerHTML=S._s.size>1?S._s.size+' elementos seleccionados. <button class="btn-d" style="margin-top:8px" onclick="delSel()">🗑️ Eliminar</button>':window.IE0;
   $('ie').style.display=obj?'none':'block';$('if').style.display=obj?'block':'none';if(!obj)return;
+  $('poly-extra-actions').style.display=(s.t==='g')?'flex':'none';$('pline-extra-actions').style.display=(s.t==='k')?'flex':'none';
   const row=(lab,k,v,num)=>`<div class="pr"><label>${lab}</label><input ${num?'type="number" step="0.001"':''} value="${esc(v)}" onchange="editPt('${k}',this.value)"></div>`;
   const ro=(a,b)=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--mut)">${a}</span><b>${b}</b></div>`;
   let h='';
   if(s.t==='p')h=row('Nombre','name',obj.name)+row('Este (X)','x',obj.x,1)+row('Norte (Y)','y',obj.y,1)+row('Cota (Z)','z',obj.z,1)+row('Código','code',obj.code);
-  else if(s.t==='k'){
-    const st=lineStats(obj.ids);
-    h=ro('Tipo','Polilínea')+ro('Vértices',st.P.length)+ro('Longitud total',st.len.toFixed(3)+' m')+ro('Desnivel',st.dzTot.toFixed(3)+' m')+
-      st.segs.map((sg,i)=>ro(`Tramo ${i+1} (${esc(sg.from)}→${esc(sg.to)})`,`${sg.hd.toFixed(2)} m · ${dms(sg.az)}`)).join('')
-  }else if(s.t==='l'){const a=pt(obj.p1),b=pt(obj.p2),hd=Math.hypot(b.x-a.x,b.y-a.y),dz=b.z-a.z;
-    h=ro('De → A',esc(a.name)+' → '+esc(b.name))+ro('Distancia horiz.',hd.toFixed(3)+' m')+ro('Desnivel',dz.toFixed(3)+' m')+ro('Pendiente',hd?(dz/hd*100).toFixed(2)+' %':'—')+ro('Azimut',dms(azim(a,b)))}
-  else{const st=polyStats(obj.ids);h=ro('Vértices',st.P.length)+ro('Área',st.area.toFixed(3)+' m²')+ro('Hectáreas',(st.area/10000).toFixed(4))+ro('Tareas (RD)',(st.area/628.86).toFixed(3))+ro('Perímetro',st.per.toFixed(3)+' m')}
+  else if(s.t==='k'){const st=lineStats(obj.ids,!!obj.closed);h=`<div class="pr"><label>Nombre</label><input value="${esc(obj.name||'')}" onchange="editShapeName('k','${obj.id}',this.value)"></div>`+ro('Estado',obj.closed?'Cerrada':'Abierta')+ro('Vértices',st.P.length)+ro('Longitud',st.len.toFixed(3)+' m')}
+  else if(s.t==='l'){const a=pt(obj.p1),b=pt(obj.p2),hd=Math.hypot(b.x-a.x,b.y-a.y),dz=b.z-a.z;h=ro('De → A',esc(a.name)+' → '+esc(b.name))+ro('Dist. H',hd.toFixed(3)+' m')+ro('Desnivel',dz.toFixed(3)+' m')+ro('Azimut',dms(azim(a,b)))}
+  else{const st=polyStats(obj.ids);h=`<div class="pr"><label>Nombre</label><input value="${esc(obj.name||'')}" onchange="editShapeName('g','${obj.id}',this.value)"></div>`+ro('Vértices',st.P.length)+ro('Área',st.area.toFixed(3)+' m²')+ro('Hectáreas',(st.area/10000).toFixed(4))+ro('Tareas (RD)',(st.area/628.86).toFixed(3))+ro('Perímetro',st.per.toFixed(3)+' m')}
   $('ifs').innerHTML=h+'<div style="height:8px"></div>'
 }
 
 /* ---------- Exportar ---------- */
-function download(name,text,mime){
-  if(window.TOUCH&&navigator.canShare){try{const f=new File([text],name,{type:mime});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function exportCSV(){
-  if(!S.points.length){alert('No hay puntos para exportar.');return}
-  const LM=new Map(S.layers.map(l=>[l.id,l.name]));
-  download('puntos_UTM19N.csv',S.points.map(p=>[p.name,p.x.toFixed(3),p.y.toFixed(3),p.z.toFixed(3),p.code,LM.get(p.layerId)||''].join(',')).join('\r\n'),'text/csv')
-}
+function download(name,text,mime){if(window.TOUCH&&navigator.canShare){try{const f=new File([text],name,{type:mime});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportCSV(){if(!S.points.length){alert('No hay puntos.');return}const LM=new Map(S.layers.map(l=>[l.id,l.name]));download(`puntos_UTM${S.crs.zone}${S.crs.hemi}.csv`,S.points.map(p=>[p.name,p.x.toFixed(3),p.y.toFixed(3),p.z.toFixed(3),p.code,LM.get(p.layerId)||''].join(',')).join('\r\n'),'text/csv')}
 function exportDXF(){
-  if(!S.points.length){alert('No hay datos para exportar.');return}
+  if(!S.points.length){alert('No hay datos.');return}
   const L=[],w=(c,v)=>L.push(c,v),nm=s=>(s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_]/g,'_')||'CAPA').toUpperCase(),aci=[4,3,2,1,6,6,4,2];
   const LN=new Map(S.layers.map(l=>[l.id,nm(l.name)]));
-  w(0,'SECTION');w(2,'HEADER');w(9,'$ACADVER');w(1,'AC1009');w(0,'ENDSEC');
-  w(0,'SECTION');w(2,'TABLES');
-  w(0,'TABLE');w(2,'LTYPE');w(70,1);w(0,'LTYPE');w(2,'CONTINUOUS');w(70,0);w(3,'Solid line');w(72,65);w(73,0);w(40,0);w(0,'ENDTAB');
-  w(0,'TABLE');w(2,'LAYER');w(70,S.layers.length*2);
-  S.layers.forEach((l,i)=>[nm(l.name),nm(l.name)+'_TXT'].forEach(n=>{w(0,'LAYER');w(2,n);w(70,0);w(62,aci[i%8]);w(6,'CONTINUOUS')}));
-  w(0,'ENDTAB');w(0,'ENDSEC');
-  w(0,'SECTION');w(2,'ENTITIES');
-  S.points.forEach(p=>{const n=LN.get(p.layerId)||'0';
-    w(0,'POINT');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,p.z.toFixed(4));
-    w(0,'TEXT');w(8,n+'_TXT');w(10,(p.x+.3).toFixed(4));w(20,(p.y+.3).toFixed(4));w(30,p.z.toFixed(4));w(40,1);w(1,p.name+(p.code?' '+p.code:''))});
-  S.lines.forEach(l=>{const a=pt(l.p1),b=pt(l.p2);if(!a||!b)return;w(0,'LINE');w(8,LN.get(l.layerId)||'0');
-    w(10,a.x.toFixed(4));w(20,a.y.toFixed(4));w(30,a.z.toFixed(4));w(11,b.x.toFixed(4));w(21,b.y.toFixed(4));w(31,b.z.toFixed(4))});
-  S.polylines.forEach(pl=>{const n=LN.get(pl.layerId)||'0';w(0,'POLYLINE');w(8,n);w(66,1);w(70,0);
-    pl.ids.map(pt).filter(Boolean).forEach(p=>{w(0,'VERTEX');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,p.z.toFixed(4)||0)});w(0,'SEQEND');w(8,n)});
-  S.polys.forEach(g=>{const n=LN.get(g.layerId)||'0';w(0,'POLYLINE');w(8,n);w(66,1);w(70,1);
-    g.ids.map(pt).filter(Boolean).forEach(p=>{w(0,'VERTEX');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,0)});w(0,'SEQEND');w(8,n)});
+  w(0,'SECTION');w(2,'HEADER');w(9,'$ACADVER');w(1,'AC1009');w(0,'ENDSEC');w(0,'SECTION');w(2,'TABLES');w(0,'TABLE');w(2,'LTYPE');w(70,1);w(0,'LTYPE');w(2,'CONTINUOUS');w(70,0);w(3,'Solid line');w(72,65);w(73,0);w(40,0);w(0,'ENDTAB');w(0,'TABLE');w(2,'LAYER');w(70,S.layers.length*2);
+  S.layers.forEach((l,i)=>[nm(l.name),nm(l.name)+'_TXT'].forEach(n=>{w(0,'LAYER');w(2,n);w(70,0);w(62,aci[i%8]);w(6,'CONTINUOUS')}));w(0,'ENDTAB');w(0,'ENDSEC');w(0,'SECTION');w(2,'ENTITIES');
+  S.points.forEach(p=>{const n=LN.get(p.layerId)||'0';w(0,'POINT');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,p.z.toFixed(4));w(0,'TEXT');w(8,n+'_TXT');w(10,(p.x+.3).toFixed(4));w(20,(p.y+.3).toFixed(4));w(30,p.z.toFixed(4));w(40,1);w(1,p.name+(p.code?' '+p.code:''))});
+  S.lines.forEach(l=>{const a=pt(l.p1),b=pt(l.p2);if(!a||!b)return;w(0,'LINE');w(8,LN.get(l.layerId)||'0');w(10,a.x.toFixed(4));w(20,a.y.toFixed(4));w(30,a.z.toFixed(4));w(11,b.x.toFixed(4));w(21,b.y.toFixed(4));w(31,b.z.toFixed(4))});
+  S.polylines.forEach(pl=>{const n=LN.get(pl.layerId)||'0';w(0,'POLYLINE');w(8,n);w(66,1);w(70,pl.closed?1:0);pl.ids.map(pt).filter(Boolean).forEach(p=>{w(0,'VERTEX');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,(p.z||0).toFixed(4))});w(0,'SEQEND');w(8,n)});
+  S.polys.forEach(g=>{const n=LN.get(g.layerId)||'0';w(0,'POLYLINE');w(8,n);w(66,1);w(70,1);g.ids.map(pt).filter(Boolean).forEach(p=>{w(0,'VERTEX');w(8,n);w(10,p.x.toFixed(4));w(20,p.y.toFixed(4));w(30,0)});w(0,'SEQEND');w(8,n)});
   w(0,'ENDSEC');w(0,'EOF');
-  download('levantamiento_UTM19N.dxf',L.join('\r\n'),'application/dxf')
+  download(`area_portatil_UTM${S.crs.zone}${S.crs.hemi}.dxf`,L.join('\r\n'),'application/dxf')
 }
-function saveProject(){download('proyecto_topocad.json',dump(),'application/json')}
-$('prj').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{try{snapshot();loadData(JSON.parse(ev.target.result));zoomExt();commit()}catch(x){undoStack.pop();alert('El archivo de proyecto no es válido.')}};
-  r.readAsText(f);e.target.value=''
-});
+function saveProject(){download('area_portatil_proyecto.json',dump(),'application/json')}
+$('prj').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{snapshot();loadData(JSON.parse(ev.target.result));zoomExt();commit()}catch(x){undoStack.pop();alert('Archivo no válido.')}};r.readAsText(f);e.target.value=''});
 
-/* ---------- Geoide EGM2008: H = h − N ---------- */
+/* ---------- Geoide EGM2008 ---------- */
 let GRID=null;
-function gridN(lat,lon){
-  if(!GRID)return null;const{lats,lons,v}=GRID;
-  if(lat<lats[0]||lat>lats[lats.length-1]||lon<lons[0]||lon>lons[lons.length-1])return null;
-  let i=0;while(i<lats.length-2&&lats[i+1]<=lat)i++;let j=0;while(j<lons.length-2&&lons[j+1]<=lon)j++;
-  const a=v.get(i+','+j),b=v.get(i+','+(j+1)),c=v.get((i+1)+','+j),d=v.get((i+1)+','+(j+1));
-  if([a,b,c,d].some(q=>q===undefined))return null;
-  const t=(lat-lats[i])/(lats[i+1]-lats[i]),u=(lon-lons[j])/(lons[j+1]-lons[j]);
-  return a*(1-t)*(1-u)+b*(1-t)*u+c*t*(1-u)+d*t*u
-}
-function geoidN(x,y){
-  if(GRID){const l=utmToLL(x,y);const n=gridN(l.lat,l.lon);if(n!==null)return n}
-  const f=parseFloat($('gn').value);return isNaN(f)?null:f
-}
+function gridN(lat,lon){if(!GRID)return null;const{lats,lons,v}=GRID;if(lat<lats[0]||lat>lats[lats.length-1]||lon<lons[0]||lon>lons[lons.length-1])return null;let i=0;while(i<lats.length-2&&lats[i+1]<=lat)i++;let j=0;while(j<lons.length-2&&lons[j+1]<=lon)j++;const a=v.get(i+','+j),b=v.get(i+','+(j+1)),c=v.get((i+1)+','+j),d=v.get((i+1)+','+(j+1));if([a,b,c,d].some(q=>q===undefined))return null;const t=(lat-lats[i])/(lats[i+1]-lats[i]),u=(lon-lons[j])/(lons[j+1]-lons[j]);return a*(1-t)*(1-u)+b*(1-t)*u+c*t*(1-u)+d*t*u}
+function geoidN(x,y){if(GRID){const l=utmToLL(x,y);const n=gridN(l.lat,l.lon);if(n!==null)return n}const f=parseFloat($('gn').value);return isNaN(f)?null:f}
 let warnedN=false;
-function toH(x,y,z){
-  if(!$('gon').checked)return z;
-  const n=geoidN(x,y);
-  if(n===null){if(!warnedN){warnedN=true;alert('Falta la ondulación N: escribe un valor fijo o carga una grilla que cubra la zona. Las cotas se dejaron sin convertir.')}return z}
-  return z-n
-}
-function convertLayer(){
-  const pts=S.points.filter(p=>p.layerId===S.active);if(!pts.length){alert('La capa activa no tiene puntos.');return}
-  if(!confirm(`Restar N a la cota de ${pts.length} puntos de la capa activa (H = h − N)? Hazlo una sola vez por capa.`))return;
-  if(pts.some(p=>geoidN(p.x,p.y)===null)){alert('Falta N en algunos puntos. Escribe un valor fijo o carga una grilla que cubra la zona.');return}
-  snapshot();pts.forEach(p=>{p.z=p.z-geoidN(p.x,p.y)});commit()
-}
-$('gf').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{
-    const rows=ev.target.result.split(/\r?\n/).map(l=>l.trim().split(/[\s,;]+/).map(parseFloat)).filter(c=>c.length>=3&&c.slice(0,3).every(x=>!isNaN(x)));
-    const lats=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>a-b),lons=[...new Set(rows.map(r=>r[1]))].sort((a,b)=>a-b);
-    if(lats.length<2||lons.length<2){GRID=null;$('gs').textContent='Grilla no válida: necesita al menos 2×2 nodos regulares.';return}
-    const v=new Map(),li=new Map(lats.map((x,i)=>[x,i])),lj=new Map(lons.map((x,i)=>[x,i]));
-    rows.forEach(r=>v.set(li.get(r[0])+','+lj.get(r[1]),r[2]));GRID={lats,lons,v};
-    $('gs').textContent=`Grilla cargada: ${rows.length} nodos, interpolación bilineal.`
-  };r.readAsText(f);e.target.value=''
-});
+function toH(x,y,z){if(!$('gon').checked)return z;const n=geoidN(x,y);if(n===null){if(!warnedN){warnedN=true;alert('Falta la ondulación N.')}return z}return z-n}
+function convertLayer(){const pts=S.points.filter(p=>p.layerId===S.active);if(!pts.length)return;if(!confirm(`Convertir ${pts.length} puntos (H = h − N)?`))return;if(pts.some(p=>geoidN(p.x,p.y)===null)){alert('Falta N.');return}snapshot();pts.forEach(p=>{p.z=p.z-geoidN(p.x,p.y)});commit()}
+$('gf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const rows=ev.target.result.split(/\r?\n/).map(l=>l.trim().split(/[\s,;]+/).map(parseFloat)).filter(c=>c.length>=3&&c.slice(0,3).every(x=>!isNaN(x)));const lats=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>a-b),lons=[...new Set(rows.map(r=>r[1]))].sort((a,b)=>a-b);if(lats.length<2||lons.length<2){GRID=null;$('gs').textContent='Grilla no válida.';return}const v=new Map(),li=new Map(lats.map((x,i)=>[x,i])),lj=new Map(lons.map((x,i)=>[x,i]));rows.forEach(r=>v.set(li.get(r[0])+','+lj.get(r[1]),r[2]));GRID={lats,lons,v};$('gs').textContent=`Grilla cargada: ${rows.length} nodos.`};r.readAsText(f);e.target.value=''});
 
 /* ---------- Inicio ---------- */
+initCrsSelector();
 try{const d=localStorage.getItem('topocad_v2');if(d)loadData(JSON.parse(d))}catch(e){}
 window.TOUCH=matchMedia('(pointer:coarse)').matches;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
